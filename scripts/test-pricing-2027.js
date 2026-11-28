@@ -53,6 +53,17 @@ test("tsaatan and altai use their tables and do not stack on gobi", function () 
   assert.strictEqual(altai.daily, 250);
 });
 
+test("a winter length range uses the same daily rate", function () {
+  var tour = { id: "tsaatan-winter-expedition", name: "Tsaatan Reindeer Expedition", days: 7, daysMax: 9 };
+  var q = pricing.quote(tour, 4);
+  assert.strictEqual(q.tier, "tsaatan");
+  assert.strictEqual(q.daily, 220);
+  assert.strictEqual(q.perPerson, 1540);
+  assert.strictEqual(q.perPersonMax, 1980);
+  assert.strictEqual(pricing.publicCard({ id: "terelj-dog-sledding", name: "Terelj Dog Sledding", days: 1, daysMax: 1 }), "From $190 / person for 1 day");
+  assert.strictEqual(pricing.quote({ id: "gobi-winter-expedition", name: "Gobi Winter Expedition", days: 5, daysMax: 7 }, 4).daily, 220);
+});
+
 test("quoted products stay quotes", function () {
   var q = pricing.quote({ name: "VIP Helicopter Expedition", days: 1, priceMode: "ask" }, 4);
   assert.strictEqual(q.quote, true);

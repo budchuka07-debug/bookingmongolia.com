@@ -15,6 +15,14 @@
     item.durationMax = item.durationMax || item.durationMin;
     item.durationLabel = daysLabel(item.durationMin, item.durationMax);
     item.datesLabel = "November – April";
+    if (!item.priceLabel && typeof BMPricing !== "undefined" && typeof BMPricing.publicCard === "function") {
+      item.priceLabel = BMPricing.publicCard({
+        id: item.id,
+        name: item.title,
+        days: item.durationMin,
+        daysMax: item.durationMax
+      });
+    }
     item.priceLabel = item.priceLabel || "Request a Quote";
     item.published = item.published !== false;
     item.page = "/tours/" + item.id + ".html";
