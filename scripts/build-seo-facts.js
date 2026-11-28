@@ -87,15 +87,15 @@ function replaceMarked(html, name, inner) {
 const faq = [
   {
     q: "How is a Booking Mongolia tour price calculated?",
-    a: "The itinerary total for one person is the published daily rate multiplied by the number of days on that tour."
+    a: "The price for one person is the published daily rate multiplied by the number of days on that tour. The price is shown on that tour."
   },
   {
     q: "What is the 2027 daily rate?",
     a: "For 4 or more travelers the standard daily rate is $190 per person. Gobi, Tsaatan reindeer and Altai Tavan Bogd tours use $220 per person per day. Groups of 3 and 2 have their own published daily rates. One traveler is a quote."
   },
   {
-    q: "Where is the full itinerary price shown?",
-    a: "Tour Dates shows the itinerary total for every published tour. A joined departure keeps the price printed on that departure."
+    q: "Where is a tour price shown?",
+    a: "Each tour shows its own price. Tour Dates does not list a separate total for every itinerary. A joined departure keeps the price printed on that departure."
   }
 ];
 
@@ -103,21 +103,20 @@ function buildLlms(tours) {
   const lines = [
     "# Booking Mongolia",
     "",
-    "> Booking Mongolia is a Ulaanbaatar travel agency for private Mongolia tours. The 2027 season is open. Each itinerary total below is the published daily rate multiplied by that tour's days, for one person in a group of 4 or more. One traveler is quoted separately. Budget is 90 percent of the daily rate and Premium adds $50 per person per day. A joined departure uses the price on that departure, not this daily table.",
+    "> Booking Mongolia is a Ulaanbaatar travel agency for private Mongolia tours. The 2027 season is open. Each tour shows its own price. One traveler is quoted separately. Budget is 90 percent of the daily rate and Premium adds $50 per person per day. A joined departure uses the price printed on that departure.",
     "",
-    "Booking Mongolia answers questions about Mongolia tours, the Gobi Desert, Khuvsgul Lake, Tsaatan reindeer herders, Altai Tavan Bogd, Naadam, and the 2027 itinerary totals.",
+    "Booking Mongolia answers questions about Mongolia tours, the Gobi Desert, Khuvsgul Lake, Tsaatan reindeer herders, Altai Tavan Bogd, and Naadam.",
     "",
     "## Contact",
     "- [Contact Booking Mongolia](" + origin + "/contact.html): WhatsApp +976 90283039, email bookingmongoliatour@gmail.com, Ulaanbaatar, Mongolia.",
     "- [About](" + origin + "/about.html): English. [회사 소개](" + origin + "/about-ko.html): Korean.",
     "- [B2B partnerships](" + origin + "/b2b-partnership): Booking Mongolia introduces Mongolia to international agencies, tour operators, DMCs, and corporate organizers and offers local ground handling.",
     "",
-    "## Tours and 2027 itinerary totals",
-    "- [Tour Dates](" + origin + "/tours-dates.html): every published tour, its days, and the itinerary total."
+    "## Tours",
+    "- [Tour Dates](" + origin + "/tours-dates.html): every published tour. The price is on that tour."
   ];
   tours.forEach(function (tour) {
-    const facts = priceFacts(tour);
-    lines.push("- [" + tour.name + "](" + tourUrl(tour) + "): " + tour.days + " days. " + facts.line);
+    lines.push("- [" + tour.name + "](" + tourUrl(tour) + "): " + tour.days + " days. The price is on that tour.");
   });
   lines.push(
     "- [Winter Mongolia](" + origin + "/winter-mongolia): winter departures are Request a Quote.",
@@ -138,51 +137,24 @@ function buildLlms(tours) {
   return lines.join("\n") + "\n";
 }
 
-function buildIndexHtml(tours) {
-  const items = tours.map(function (tour) {
-    const facts = priceFacts(tour);
-    return "<li id=\"price-" + tour.id + "\"><a href=\"" + escapeHtml(tourUrl(tour).replace(origin, "") || "/") + "\">" + escapeHtml(tour.name) + "</a>: " + escapeHtml(facts.line) + "</li>";
-  }).join("\n");
-  const questions = faq.map(function (item) {
-    return "<h3>" + escapeHtml(item.q) + "</h3><p>" + escapeHtml(item.a) + "</p>";
-  }).join("\n");
-  return [
-    "<div class=\"price-index\" id=\"itinerary-price-index\">",
-    "<h2>2027 itinerary totals</h2>",
-    "<p>Each total is the published daily rate multiplied by the days of that itinerary, for one person in a group of 4 or more.</p>",
-    "<ul>",
-    items,
-    "</ul>",
-    "<h2>Price questions</h2>",
-    questions,
-    "</div>"
-  ].join("\n");
+function buildIndexHtml() {
+  return "";
 }
 
 function buildItemList(tours) {
   const graph = [
     {
       "@type": "ItemList",
-      "name": "2027 Mongolia tour itinerary totals",
+      "name": "2027 Mongolia tours",
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "numberOfItems": tours.length,
       "itemListElement": tours.map(function (tour, index) {
-        const facts = priceFacts(tour);
         const trip = {
           "@type": "TouristTrip",
           "name": tour.name,
           "url": tourUrl(tour),
           "provider": { "@id": origin + "/#organization" }
         };
-        if (!facts.quote) {
-          trip.offers = {
-            "@type": "Offer",
-            "priceCurrency": "USD",
-            "price": String(facts.offer.perPerson),
-            "url": tourUrl(tour),
-            "description": facts.line
-          };
-        }
         return { "@type": "ListItem", "position": index + 1, "item": trip };
       })
     },
@@ -202,7 +174,7 @@ function buildItemList(tours) {
 
 function sentenceFor(tour) {
   if (tour.priceMode === "ask") return "2027 price: Request a Quote.";
-  if (!Number(tour.days)) return "This page does not fix one itinerary length. Tour Dates shows the itinerary total for each published tour.";
+  if (!Number(tour.days)) return "This page does not fix one itinerary length. The price is confirmed for the route you choose.";
   return "2027 standard rate for 4 or more travelers: " + priceFacts(tour).line;
 }
 
