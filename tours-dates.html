@@ -669,8 +669,8 @@
     .one-day-route-map{margin:10px 0;border-radius:18px;overflow:hidden;background:#eef2f7;border:1px solid #e5e7eb}
     .one-day-route-map img{width:100%;height:210px;object-fit:cover;display:block;cursor:zoom-in;transition:opacity .28s ease}
     .one-day-route-map img.is-fading{opacity:0}
-    .one-day-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-    .one-day-gallery img{width:100%;height:74px;object-fit:cover;border-radius:12px;background:#eef2f7;border:1px solid #e5e7eb;cursor:pointer;outline:2px solid transparent;outline-offset:-3px;transition:outline-color .2s ease}
+    .one-day-gallery{display:flex;gap:8px;margin:10px 0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;position:relative}
+    .one-day-gallery img{flex:0 0 calc((100% - 16px) / 3);width:calc((100% - 16px) / 3);height:74px;object-fit:cover;border-radius:12px;background:#eef2f7;border:1px solid #e5e7eb;cursor:pointer;outline:2px solid transparent;outline-offset:-3px;scroll-snap-align:start;transition:outline-color .2s ease}
     .one-day-gallery img.is-selected{outline-color:#0d3b66}
     .day-lightbox{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;background:rgba(8,18,32,.84);padding:72px 64px 28px}
     .day-lightbox.is-open{display:flex}
@@ -685,7 +685,7 @@
       .day-lightbox .day-lb-next{right:8px}
     }
     .one-day-route-map .bm-photo-slot{width:100%;height:210px;display:block;background:#e8edf3}
-    .one-day-gallery .bm-photo-slot{width:100%;height:74px;display:block;border-radius:12px;background:#e8edf3;border:1px solid #e5e7eb}
+    .one-day-gallery .bm-photo-slot{flex:0 0 calc((100% - 16px) / 3);width:calc((100% - 16px) / 3);height:74px;display:block;border-radius:12px;background:#e8edf3;border:1px solid #e5e7eb}
     .one-day-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
     .one-day-meta div{background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px;padding:10px;font-size:12px}
     .one-day-meta strong{display:block;color:var(--primary-dark);font-size:13px;margin-bottom:2px}
@@ -2775,8 +2775,13 @@
     card.querySelectorAll(".one-day-gallery img").forEach(function (thumb) {
       var on = thumb.getAttribute("src") === item.src;
       thumb.classList.toggle("is-selected", on);
-      if (on) thumb.setAttribute("aria-current", "true");
-      else thumb.removeAttribute("aria-current");
+      if (on) {
+        thumb.setAttribute("aria-current", "true");
+        var row = thumb.parentElement;
+        if (row && row.scrollWidth > row.clientWidth + 4) {
+          row.scrollTo({ left: Math.max(0, thumb.offsetLeft - row.offsetLeft - 8), behavior: fade ? "smooth" : "auto" });
+        }
+      } else thumb.removeAttribute("aria-current");
     });
     function apply() {
       main.src = item.src;
