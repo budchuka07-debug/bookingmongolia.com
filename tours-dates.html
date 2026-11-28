@@ -549,6 +549,9 @@
     .join-departures-block .tour-grid{margin-top:14px}
     .join-departure-card .tour-body{padding:18px}
     .tour-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+    .day-price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:12px 0 4px;padding:12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px}
+    .day-price strong{grid-column:1/-1;color:var(--primary-dark);font-size:14px}
+    .day-price span{font-size:13px;font-weight:700}
     .story-section{background:linear-gradient(135deg,#fff8eb 0%,#f7f5ef 100%)}
     .story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
     .story-card{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:28px}
@@ -1090,6 +1093,7 @@
             </ul>
             <div class="traffic-note"><strong>Traffic note:</strong> best departure is 08:00–08:30. Returning after 17:00 may be slower near the city entrance.</div>
             <div class="included-box"><strong>Good for:</strong> first-time visitors, layover travelers, families and photographers. Entrance fees and meals can be added after confirmation.</div>
+            <div class="day-price" aria-label="Price per person"><strong>Price per person</strong><span>1 person · $260</span><span>2 people · $155</span><span>3 people · $120</span><span>4 people · $103</span><span>5 people · $91</span><span>6 people · $83</span><span>8 people · $75</span><span>10 people · $69</span></div>
             <div class="tour-actions"><button class="tour-btn primary" onclick="openServiceRequest('Terelj National Park + Chinggis Statue 1 Day Tour')">Book This Tour</button><button class="tour-btn" onclick="openServiceRequest('Ask details for Terelj 1 Day Tour')">Ask Details</button></div>
           </div>
         </article>
@@ -1114,6 +1118,7 @@
             </ul>
             <div class="traffic-note"><strong>Traffic note:</strong> this is easier than long countryside tours, but city exit and return can still add time.</div>
             <div class="included-box"><strong>Good for:</strong> calm nature day, spiritual/cultural visit, families and travelers who do not want a very long drive.</div>
+            <div class="day-price" aria-label="Price per person"><strong>Price per person</strong><span>1 person · $260</span><span>2 people · $155</span><span>3 people · $120</span><span>4 people · $103</span><span>5 people · $91</span><span>6 people · $83</span><span>8 people · $75</span><span>10 people · $69</span></div>
             <div class="tour-actions"><button class="tour-btn primary" onclick="openServiceRequest('Aglag Monastery 1 Day Tour')">Book This Tour</button><button class="tour-btn" onclick="openServiceRequest('Ask details for Aglag 1 Day Tour')">Ask Details</button></div>
           </div>
         </article>
@@ -1137,6 +1142,7 @@
             </ul>
             <div class="traffic-note"><strong>Traffic note:</strong> city route avoids the worst rush hours where possible. Museum/market choice may change depending on weekday and opening hours.</div>
             <div class="included-box"><strong>Good for:</strong> airport layover, first day in Mongolia, business travelers and guests who want an easy city introduction.</div>
+            <div class="day-price" aria-label="Price per person"><strong>Price per person</strong><span>1 person · $260</span><span>2 people · $155</span><span>3 people · $120</span><span>4 people · $103</span><span>5 people · $91</span><span>6 people · $83</span><span>8 people · $75</span><span>10 people · $69</span></div>
             <div class="tour-actions"><button class="tour-btn primary" onclick="openServiceRequest('Ulaanbaatar City Highlights 1 Day Tour')">Book This Tour</button><button class="tour-btn" onclick="openServiceRequest('Ask details for UB City 1 Day Tour')">Ask Details</button></div>
           </div>
         </article>
@@ -1160,6 +1166,7 @@
             </ul>
             <div class="traffic-note"><strong>Traffic note:</strong> early departure is important. Wildlife sightings depend on season, weather and movement of the horses.</div>
             <div class="included-box"><strong>Good for:</strong> wildlife lovers, families, photographers and travelers who want real steppe without sleeping outside UB.</div>
+            <div class="day-price" aria-label="Price per person"><strong>Price per person</strong><span>1 person · $260</span><span>2 people · $155</span><span>3 people · $120</span><span>4 people · $103</span><span>5 people · $91</span><span>6 people · $83</span><span>8 people · $75</span><span>10 people · $69</span></div>
             <div class="tour-actions"><button class="tour-btn primary" onclick="openServiceRequest('Hustai National Park 1 Day Tour')">Book This Tour</button><button class="tour-btn" onclick="openServiceRequest('Ask details for Hustai 1 Day Tour')">Ask Details</button></div>
           </div>
         </article>
@@ -1184,6 +1191,7 @@
             </ul>
             <div class="traffic-note"><strong>Traffic note:</strong> this is a very long day. For comfort, 2-day version is recommended, but 1-day is possible for short-stay travelers.</div>
             <div class="included-box"><strong>Good for:</strong> travelers who want a quick desert-style experience but have only one free day.</div>
+            <div class="day-price" aria-label="Price per person"><strong>Price per person</strong><span>1 person · $260</span><span>2 people · $155</span><span>3 people · $120</span><span>4 people · $103</span><span>5 people · $91</span><span>6 people · $83</span><span>8 people · $75</span><span>10 people · $69</span></div>
             <div class="tour-actions"><button class="tour-btn primary" onclick="openServiceRequest('Elsen Tasarkhai Mini Gobi 1 Day Tour')">Book This Tour</button><button class="tour-btn" onclick="openServiceRequest('Ask details for Elsen Tasarkhai 1 Day Tour')">Ask Details</button></div>
           </div>
         </article>
@@ -1345,6 +1353,9 @@
             <option value="3">3 people</option>
             <option value="4">4 people</option>
             <option value="5+">5+ people</option>
+            <option value="6">6 people</option>
+            <option value="8">8 people</option>
+            <option value="10">10 people</option>
           </select>
           <p class="small-note">Final tour dates will be confirmed with you before payment.</p>
         </div>
@@ -1882,6 +1893,12 @@
       const four = offerFor(t, 4);
       const three = offerFor(t, 3);
       const two = offerFor(t, 2);
+      if (four && four.dayTrip && window.BMPricing && window.BMPricing.dayBands) {
+        const rows = window.BMPricing.dayBands().map(function (band) {
+          return `<div class="price-box"><strong>${band.label}</strong><span>${formatPrice(band.perPerson)}</span></div>`;
+        }).join('');
+        return `<div class="price-grid">${rows}</div><p class="small-note">Per person for this 1-day tour. The same price applies in every direction.</p>`;
+      }
       if(!four || four.quote){
         return `
           <div class="price-grid">
@@ -1913,6 +1930,9 @@
     }
 
     function itineraryDailyNote(t){
+      if (window.BMPricing && window.BMPricing.isDayTrip && window.BMPricing.isDayTrip(t)) {
+        return 'Same price for every 1-day direction.';
+      }
       const priced = offerFor(t, 4);
       if(!priced || priced.quote) return 'Request a Quote';
       const daySpan = priced.daysMax && priced.daysMax > priced.days ? `${priced.days}–${priced.daysMax}` : String(priced.days);
@@ -1920,6 +1940,9 @@
     }
 
     function getPriceFrom(t){
+      if (window.BMPricing && window.BMPricing.isDayTrip && window.BMPricing.isDayTrip(t)) {
+        return window.BMPricing.publicCard(t);
+      }
       const priced = offerFor(t, 4);
       if(!priced || priced.quote) return 'Request a Quote';
       return `From ${personSpan(priced)}`;
@@ -2028,7 +2051,7 @@
             </div>
             <div class="detail-price">${getPriceFrom(t)}</div>
             <div class="small-note">${itineraryDailyNote(t)}</div>
-            <div class="small-note">2027 SEASON · one traveler is a quote.</div>
+            <div class="small-note">${(window.BMPricing && window.BMPricing.isDayTrip && window.BMPricing.isDayTrip(t)) ? 'Per person for this 1-day tour.' : '2027 SEASON · one traveler is a quote.'}</div>
             <div class="small-note">${i18n('td_private_note','Private or group joining possible • Dates confirmed before payment.')}</div>
             <div class="small-note">${i18n('td_seats_note','Limited seats • Ask for final room and vehicle availability.')}</div>
             <div class="tour-actions">
@@ -2089,7 +2112,9 @@
       if (activeDetailId !== id) activePackage = 'standard';
       activeDetailId = id;
       const pricedFour = offerFor(tour, 4);
-      const perDay = (!pricedFour || pricedFour.quote) ? 'Request a Quote' : `${personSpan(pricedFour)} (${formatPrice(pricedFour.daily)} per person per day, 4+ travelers).`;
+      const perDay = (window.BMPricing && window.BMPricing.isDayTrip && window.BMPricing.isDayTrip(tour))
+        ? window.BMPricing.publicLine(tour)
+        : (!pricedFour || pricedFour.quote) ? 'Request a Quote' : `${personSpan(pricedFour)} (${formatPrice(pricedFour.daily)} per person per day, 4+ travelers).`;
       const routeImage = tour.routeImage || `images/tour/marshrut/${tour.code}.jpg`;
       const modalHtml = `
         <div class="detail-topline">
@@ -2129,6 +2154,9 @@
               <option value="3"${selectedPeople === '3' ? ' selected' : ''}>3 people</option>
               <option value="4"${selectedPeople === '4' ? ' selected' : ''}>4 people</option>
               <option value="5+"${selectedPeople === '5+' ? ' selected' : ''}>5+ people</option>
+              <option value="6"${selectedPeople === '6' ? ' selected' : ''}>6 people</option>
+              <option value="8"${selectedPeople === '8' ? ' selected' : ''}>8 people</option>
+              <option value="10"${selectedPeople === '10' ? ' selected' : ''}>10 people</option>
             </select>
           </label>
           <p class="small-note">This itinerary’s price is already calculated for the days above. You do not need to multiply it yourself.</p>

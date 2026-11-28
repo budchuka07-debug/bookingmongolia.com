@@ -15,6 +15,18 @@
     altai: { 2: 290, 3: 250, 4: 220 }
   };
 
+  // One-day tours, every direction. A size that is not listed uses the next smaller group.
+  var DAY_RATES = [
+    { size: 1, label: "1 person", perPerson: 260 },
+    { size: 2, label: "2 people", perPerson: 155 },
+    { size: 3, label: "3 people", perPerson: 120 },
+    { size: 4, label: "4 people", perPerson: 103 },
+    { size: 5, label: "5 people", perPerson: 91 },
+    { size: 6, label: "6 people", perPerson: 83 },
+    { size: 8, label: "8 people", perPerson: 75 },
+    { size: 10, label: "10 people", perPerson: 69 }
+  ];
+
   function tierFor(tour) {
     if (!tour || tour.priceMode === "ask") return null;
     var blob = String((tour.id || "") + " " + (tour.name || "")).toLowerCase();
@@ -37,6 +49,22 @@
     return size;
   }
 
+  function isDayTrip(tour) {
+    if (!tour || tour.priceMode === "ask") return false;
+    var span = dayCount(tour);
+    return span.days === 1 && span.daysMax === 1;
+  }
+
+  function dayBand(travelers) {
+    var n = parseInt(String(travelers == null ? "" : travelers).replace(/[^\d]/g, ""), 10);
+    if (!n || n < 1) n = 1;
+    var band = DAY_RATES[0];
+    for (var i = 0; i < DAY_RATES.length; i++) {
+      if (n >= DAY_RATES[i].size) band = DAY_RATES[i];
+    }
+    return { label: band.label, perPerson: band.perPerson, travelers: n };
+  }
+
   function dayCount(tour) {
     var days = Number(tour && tour.days) || 0;
     var daysMax = Number(tour && tour.daysMax) || days;
@@ -50,6 +78,24 @@
     var daysMax = span.daysMax;
     if (!tour || tour.priceMode === "ask" || days < 1) {
       return { quote: true, reason: "ask", days: days, daysMax: daysMax, tier: null };
+    }
+    if (isDayTrip(tour)) {
+      var band = dayBand(travelers);
+      return {
+        quote: false,
+        dayTrip: true,
+        reason: null,
+        tier: "day",
+        daily: band.perPerson,
+        days: 1,
+        daysMax: 1,
+        travelers: band.travelers,
+        perPerson: band.perPerson,
+        perPersonMax: band.perPerson,
+        total: band.perPerson * band.travelers,
+        totalMax: band.perPerson * band.travelers,
+        band: band.label
+      };
     }
     var tier = tierFor(tour);
     var size = partySize(travelers);
@@ -97,6 +143,26 @@
     var base = quote(tour, travelers);
     var key = packageKey(packageId);
     var pack = PACKAGES[key];
+    if (base.dayTrip) {
+      return {
+        quote: false,
+        dayTrip: true,
+        reason: null,
+        tier: "day",
+        packageId: key,
+        packageName: pack.name,
+        baseDaily: base.daily,
+        daily: base.daily,
+        days: 1,
+        daysMax: 1,
+        travelers: base.travelers,
+        perPerson: base.perPerson,
+        perPersonMax: base.perPerson,
+        total: base.total,
+        totalMax: base.total,
+        band: base.band
+      };
+    }
     if (base.quote) {
       return {
         quote: true,
@@ -137,7 +203,14 @@
     return days + (days === 1 ? " day" : " days");
   }
 
+  function dayPriceLine() {
+    return DAY_RATES.map(function (band) {
+      return band.label + " " + money(band.perPerson);
+    }).join(" · ");
+  }
+
   function publicLine(tour) {
+    if (isDayTrip(tour)) return dayPriceLine() + " per person for this 1-day tour.";
     var priced = quote(tour, 4);
     if (priced.quote) return "2027 price: Request a Quote.";
     var amount = priced.daysMax > priced.days
@@ -147,6 +220,7 @@
   }
 
   function publicCard(tour) {
+    if (isDayTrip(tour)) return dayPriceLine();
     var priced = quote(tour, 4);
     if (priced.quote) return "Request a Quote";
     if (priced.daysMax > priced.days) {
@@ -173,6 +247,12 @@
     money: money,
     fromLabel: fromLabel,
     publicLine: publicLine,
-    publicCard: publicCard
+    publicCard: publicCard,
+    isDayTrip: isDayTrip,
+    dayBands: function () {
+      return DAY_RATES.map(function (band) {
+        return { label: band.label, perPerson: band.perPerson, size: band.size };
+      });
+    }
   };
 });

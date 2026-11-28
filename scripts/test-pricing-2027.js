@@ -60,8 +60,34 @@ test("a winter length range uses the same daily rate", function () {
   assert.strictEqual(q.daily, 220);
   assert.strictEqual(q.perPerson, 1540);
   assert.strictEqual(q.perPersonMax, 1980);
-  assert.strictEqual(pricing.publicCard({ id: "terelj-dog-sledding", name: "Terelj Dog Sledding", days: 1, daysMax: 1 }), "From $190 / person for 1 day");
+  assert.strictEqual(pricing.publicCard({ id: "terelj-dog-sledding", name: "Terelj Dog Sledding", days: 1, daysMax: 1 }), "1 person $260 · 2 people $155 · 3 people $120 · 4 people $103 · 5 people $91 · 6 people $83 · 8 people $75 · 10 people $69");
   assert.strictEqual(pricing.quote({ id: "gobi-winter-expedition", name: "Gobi Winter Expedition", days: 5, daysMax: 7 }, 4).daily, 220);
+});
+
+test("a 1-day tour uses the same per-person table in every direction", function () {
+  var line = "1 person $260 · 2 people $155 · 3 people $120 · 4 people $103 · 5 people $91 · 6 people $83 · 8 people $75 · 10 people $69";
+  var terelj = { id: "terelj-dog-sledding", name: "Terelj Dog Sledding", days: 1, daysMax: 1 };
+  var gobiDay = { name: "Elsen Tasarkhai Mini Gobi 1 Day", region: "gobi", days: 1, daysMax: 1 };
+  assert.strictEqual(pricing.publicCard(terelj), line);
+  assert.strictEqual(pricing.publicCard(gobiDay), line);
+  assert.strictEqual(pricing.quote(terelj, 1).quote, false);
+  assert.strictEqual(pricing.quote(terelj, 1).perPerson, 260);
+  assert.strictEqual(pricing.quote(terelj, 2).perPerson, 155);
+  assert.strictEqual(pricing.quote(terelj, 4).perPerson, 103);
+  assert.strictEqual(pricing.quote(terelj, 4).total, 412);
+  assert.strictEqual(pricing.quote(terelj, 6).perPerson, 83);
+  assert.strictEqual(pricing.quote(terelj, 7).perPerson, 83);
+  assert.strictEqual(pricing.quote(terelj, 8).perPerson, 75);
+  assert.strictEqual(pricing.quote(terelj, 10).perPerson, 69);
+  assert.strictEqual(pricing.quote(terelj, 12).perPerson, 69);
+  assert.strictEqual(pricing.quote(gobiDay, 3).perPerson, 120);
+  assert.strictEqual(pricing.packageQuote(terelj, 4, "budget").perPerson, 103);
+  assert.strictEqual(pricing.packageQuote(terelj, 4, "premium").perPerson, 103);
+  var range = pricing.quote({ name: "Terelj Winter", days: 1, daysMax: 2 }, 4);
+  assert.strictEqual(range.dayTrip, undefined);
+  assert.strictEqual(range.daily, 190);
+  assert.strictEqual(range.perPerson, 190);
+  assert.strictEqual(range.perPersonMax, 380);
 });
 
 test("quoted products stay quotes", function () {
