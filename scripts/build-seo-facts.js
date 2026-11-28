@@ -119,7 +119,7 @@ function buildLlms(tours) {
     lines.push("- [" + tour.name + "](" + tourUrl(tour) + "): " + tour.days + " days. The price is on that tour.");
   });
   lines.push(
-    "- [Winter Mongolia](" + origin + "/winter-mongolia): winter departures are Request a Quote.",
+    "- [Winter Mongolia](" + origin + "/winter-mongolia): each winter tour shows its own 2027 price.",
     "",
     "## Places and guides",
     "- [Destinations](" + origin + "/destinations.html): Khuvsgul, Gobi, Arkhangai, Khentii, Bayan-Ulgii and other published province pages.",
@@ -175,7 +175,7 @@ function buildItemList(tours) {
 function sentenceFor(tour) {
   if (tour.priceMode === "ask") return "2027 price: Request a Quote.";
   if (!Number(tour.days)) return "This page does not fix one itinerary length. The price is confirmed for the route you choose.";
-  return "2027 standard rate for 4 or more travelers: " + priceFacts(tour).line;
+  return pricing.publicLine(tour);
 }
 
 function patchTourPages() {
@@ -201,6 +201,7 @@ function patchTourPages() {
       name: (attrs.match(/data-name="([^"]*)"/) || [])[1] || "",
       region: (attrs.match(/data-region="([^"]*)"/) || [])[1] || "",
       days: Number((attrs.match(/data-days="([^"]*)"/) || [])[1] || 0),
+      daysMax: Number((attrs.match(/data-days-max="([^"]*)"/) || [])[1] || 0),
       priceMode: /data-quote="1"/.test(attrs) ? "ask" : ""
     };
     const facts = priceFacts(tour);
@@ -219,7 +220,7 @@ function patchTourPages() {
           "priceCurrency": "USD",
           "price": String(facts.offer.perPerson),
           "url": trip.url,
-          "description": "2027 standard rate for 4 or more travelers: " + facts.line
+          "description": sentenceFor(tour)
         };
       }
       return "<script type=\"application/ld+json\">\n" + JSON.stringify(data, null, 2) + "\n</script>";

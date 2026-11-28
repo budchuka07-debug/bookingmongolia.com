@@ -549,6 +549,9 @@
     .join-departures-block .tour-grid{margin-top:14px}
     .join-departure-card .tour-body{padding:18px}
     .tour-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+    .day-price{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:12px 0 4px;padding:12px;background:#f9fafb;border:1px solid #e5e7eb;border-radius:14px}
+    .day-price strong{grid-column:1/-1;color:var(--primary-dark);font-size:14px}
+    .day-price span{font-size:13px;font-weight:700}
     .story-section{background:linear-gradient(135deg,#fff8eb 0%,#f7f5ef 100%)}
     .story-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
     .story-card{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:28px}
@@ -1090,6 +1093,7 @@
             </ul>
             <div class="traffic-note"><strong>Traffic note:</strong> best departure is 08:00–08:30. Returning after 17:00 may be slower near the city entrance.</div>
             <div class="included-box"><strong>Good for:</strong> first-time visitors, layover travelers, families and photographers. Entrance fees and meals can be added after confirmation.</div>
+            <div class="day-price" aria-label="Price per person"><strong>Price per person</strong><span>1 person · $260</span><span>2 people · $155</span><span>3 people · $120</span><span>4 people · $103</span><span>5 people · $91</span><span>6 people · $83</span><span>8 people · $75</span><span>10 people · $69</span></div>
             <div class="tour-actions"><button class="tour-btn primary" onclick="openServiceRequest('Terelj National Park + Chinggis Statue 1 Day Tour')">Book This Tour</button><button class="tour-btn" onclick="openServiceRequest('Ask details for Terelj 1 Day Tour')">Ask Details</button></div>
           </div>
         </article>
@@ -1114,6 +1118,7 @@
             </ul>
             <div class="traffic-note"><strong>Traffic note:</strong> this is easier than long countryside tours, but city exit and return can still add time.</div>
             <div class="included-box"><strong>Good for:</strong> calm nature day, spiritual/cultural visit, families and travelers who do not want a very long drive.</div>
+            <div class="day-price" aria-label="Price per person"><strong>Price per person</strong><span>1 person · $260</span><span>2 people · $155</span><span>3 people · $120</span><span>4 people · $103</span><span>5 people · $91</span><span>6 people · $83</span><span>8 people · $75</span><span>10 people · $69</span></div>
             <div class="tour-actions"><button class="tour-btn primary" onclick="openServiceRequest('Aglag Monastery 1 Day Tour')">Book This Tour</button><button class="tour-btn" onclick="openServiceRequest('Ask details for Aglag 1 Day Tour')">Ask Details</button></div>
           </div>
         </article>
@@ -1137,6 +1142,7 @@
             </ul>
             <div class="traffic-note"><strong>Traffic note:</strong> city route avoids the worst rush hours where possible. Museum/market choice may change depending on weekday and opening hours.</div>
             <div class="included-box"><strong>Good for:</strong> airport layover, first day in Mongolia, business travelers and guests who want an easy city introduction.</div>
+            <div class="day-price" aria-label="Price per person"><strong>Price per person</strong><span>1 person · $260</span><span>2 people · $155</span><span>3 people · $120</span><span>4 people · $103</span><span>5 people · $91</span><span>6 people · $83</span><span>8 people · $75</span><span>10 people · $69</span></div>
             <div class="tour-actions"><button class="tour-btn primary" onclick="openServiceRequest('Ulaanbaatar City Highlights 1 Day Tour')">Book This Tour</button><button class="tour-btn" onclick="openServiceRequest('Ask details for UB City 1 Day Tour')">Ask Details</button></div>
           </div>
         </article>
@@ -1160,6 +1166,7 @@
             </ul>
             <div class="traffic-note"><strong>Traffic note:</strong> early departure is important. Wildlife sightings depend on season, weather and movement of the horses.</div>
             <div class="included-box"><strong>Good for:</strong> wildlife lovers, families, photographers and travelers who want real steppe without sleeping outside UB.</div>
+            <div class="day-price" aria-label="Price per person"><strong>Price per person</strong><span>1 person · $260</span><span>2 people · $155</span><span>3 people · $120</span><span>4 people · $103</span><span>5 people · $91</span><span>6 people · $83</span><span>8 people · $75</span><span>10 people · $69</span></div>
             <div class="tour-actions"><button class="tour-btn primary" onclick="openServiceRequest('Hustai National Park 1 Day Tour')">Book This Tour</button><button class="tour-btn" onclick="openServiceRequest('Ask details for Hustai 1 Day Tour')">Ask Details</button></div>
           </div>
         </article>
@@ -1184,6 +1191,7 @@
             </ul>
             <div class="traffic-note"><strong>Traffic note:</strong> this is a very long day. For comfort, 2-day version is recommended, but 1-day is possible for short-stay travelers.</div>
             <div class="included-box"><strong>Good for:</strong> travelers who want a quick desert-style experience but have only one free day.</div>
+            <div class="day-price" aria-label="Price per person"><strong>Price per person</strong><span>1 person · $260</span><span>2 people · $155</span><span>3 people · $120</span><span>4 people · $103</span><span>5 people · $91</span><span>6 people · $83</span><span>8 people · $75</span><span>10 people · $69</span></div>
             <div class="tour-actions"><button class="tour-btn primary" onclick="openServiceRequest('Elsen Tasarkhai Mini Gobi 1 Day Tour')">Book This Tour</button><button class="tour-btn" onclick="openServiceRequest('Ask details for Elsen Tasarkhai 1 Day Tour')">Ask Details</button></div>
           </div>
         </article>
@@ -1345,6 +1353,9 @@
             <option value="3">3 people</option>
             <option value="4">4 people</option>
             <option value="5+">5+ people</option>
+            <option value="6">6 people</option>
+            <option value="8">8 people</option>
+            <option value="10">10 people</option>
           </select>
           <p class="small-note">Final tour dates will be confirmed with you before payment.</p>
         </div>
@@ -1535,8 +1546,8 @@
     </div>
   </div>
 
-  <script src="/data/winter-catalog.js"></script>
   <script src="/js/pricing-2027.js"></script>
+  <script src="/data/winter-catalog.js"></script>
   <script>
         const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwvwywob';
     const AGREEMENT_VERSION = '2026';
@@ -1662,7 +1673,6 @@
         daysMax: w.durationMax,
         durationLabel: w.durationLabel,
         status: 'request',
-        priceMode: 'ask',
         seasons: ['winter'],
         image: w.image,
         highlights: w.highlights || [],
@@ -1866,6 +1876,14 @@
       return '$' + value.toLocaleString();
     }
 
+    function personSpan(priced){
+      if (!priced || priced.quote) return 'Request a Quote';
+      if (priced.daysMax && priced.daysMax > priced.days) {
+        return `${formatPrice(priced.perPerson)}–${formatPrice(priced.perPersonMax)} / person for ${priced.days}–${priced.daysMax} days`;
+      }
+      return `${formatPrice(priced.perPerson)} / person for ${priced.days} ${priced.days === 1 ? 'day' : 'days'}`;
+    }
+
     function showDates(dates){
       return dates.slice(0,5).map(d => `<span class="date-chip">${d}</span>`).join('') +
              (dates.length > 5 ? `<span class="date-chip">+${dates.length - 5} more</span>` : '');
@@ -1875,6 +1893,12 @@
       const four = offerFor(t, 4);
       const three = offerFor(t, 3);
       const two = offerFor(t, 2);
+      if (four && four.dayTrip && window.BMPricing && window.BMPricing.dayBands) {
+        const rows = window.BMPricing.dayBands().map(function (band) {
+          return `<div class="price-box"><strong>${band.label}</strong><span>${formatPrice(band.perPerson)}</span></div>`;
+        }).join('');
+        return `<div class="price-grid">${rows}</div><p class="small-note">Per person for this 1-day tour. The same price applies in every direction.</p>`;
+      }
       if(!four || four.quote){
         return `
           <div class="price-grid">
@@ -1888,9 +1912,9 @@
       return `
         <div class="price-grid">
           <div class="price-box"><strong>1 traveler</strong><span>Request a Quote</span></div>
-          <div class="price-box"><strong>2 travelers</strong><span>${formatPrice(two.perPerson)} / person</span></div>
-          <div class="price-box"><strong>3 travelers</strong><span>${formatPrice(three.perPerson)} / person</span></div>
-          <div class="price-box"><strong>4+ travelers</strong><span>${formatPrice(four.perPerson)} / person</span></div>
+          <div class="price-box"><strong>2 travelers</strong><span>${personSpan(two)}</span></div>
+          <div class="price-box"><strong>3 travelers</strong><span>${personSpan(three)}</span></div>
+          <div class="price-box"><strong>4+ travelers</strong><span>${personSpan(four)}</span></div>
         </div>
         <p class="small-note">From ${formatPrice(four.daily)} per person per day, based on 4+ travelers. ${four.tier === 'standard' ? 'Standard rate.' : four.tier.charAt(0).toUpperCase() + four.tier.slice(1) + ' rate.'}</p>
       `;
@@ -1899,19 +1923,29 @@
     function shownPriceText(t){
       const priced = offerFor(t, selectedPeople);
       if(!priced || priced.quote) return 'Request a Quote';
+      if (priced.daysMax && priced.daysMax > priced.days) {
+        return `${formatPrice(priced.perPerson)}–${formatPrice(priced.perPersonMax)} / person`;
+      }
       return `${formatPrice(priced.perPerson)} / person`;
     }
 
     function itineraryDailyNote(t){
+      if (window.BMPricing && window.BMPricing.isDayTrip && window.BMPricing.isDayTrip(t)) {
+        return 'Same price for every 1-day direction.';
+      }
       const priced = offerFor(t, 4);
       if(!priced || priced.quote) return 'Request a Quote';
-      return `${formatPrice(priced.daily)} / person / day × ${priced.days} days, based on 4+ travelers.`;
+      const daySpan = priced.daysMax && priced.daysMax > priced.days ? `${priced.days}–${priced.daysMax}` : String(priced.days);
+      return `${formatPrice(priced.daily)} / person / day × ${daySpan} days, based on 4+ travelers.`;
     }
 
     function getPriceFrom(t){
+      if (window.BMPricing && window.BMPricing.isDayTrip && window.BMPricing.isDayTrip(t)) {
+        return window.BMPricing.publicCard(t);
+      }
       const priced = offerFor(t, 4);
       if(!priced || priced.quote) return 'Request a Quote';
-      return `From ${formatPrice(priced.perPerson)} / person for ${priced.days} days`;
+      return `From ${personSpan(priced)}`;
     }
 
     let seasonFilter = (location.hash === '#winter' || String(location.hash || '').indexOf('#winter-') === 0) ? 'winter' : 'all';
@@ -1941,15 +1975,18 @@
         const lines = (detail.itinerary || []).map(function (line) {
           return '<li>' + escapeHtml(line) + '</li>';
         }).join('');
-        const booking = escapeHtml(JSON.stringify({
+        const bookingTour = {
           id: tour.id,
           name: title,
           durationLabel: duration || 'November – April',
-          priceMode: 'ask',
+          days: tour.durationMin || card.days,
+          daysMax: tour.durationMax || card.daysMax,
+          region: 'winter',
           dates: card.dates || ['November – April']
-        }));
+        };
+        const booking = escapeHtml(JSON.stringify(bookingTour));
         const fullPage = page ? '<a class="tour-btn" href="' + escapeHtml(page) + '">Full page</a>' : '';
-        return '<article class="tour-card" id="winter-' + escapeHtml(tour.id) + '" style="margin-bottom:12px"><div class="tour-body"><span class="tour-badge">WINTER ROUTE</span><h3 class="tour-title">' + escapeHtml(title) + '</h3><p>' + escapeHtml(duration) + (destination ? ' · ' + escapeHtml(destination) : '') + '</p><p>' + escapeHtml(detail.route || '') + '</p><ul>' + lines + '</ul><p>Request a Quote</p><div class="tour-actions"><button class="tour-btn" type="button" onclick="openDetailModal(\'' + escapeHtml(tour.id) + '\')">Itinerary</button>' + fullPage + '<button class="tour-btn primary" type="button" onclick="openBooking(' + booking + ')">Ask Quote</button></div></div></article>';
+        return '<article class="tour-card" id="winter-' + escapeHtml(tour.id) + '" style="margin-bottom:12px"><div class="tour-body"><span class="tour-badge">WINTER ROUTE</span><h3 class="tour-title">' + escapeHtml(title) + '</h3><p>' + escapeHtml(duration) + (destination ? ' · ' + escapeHtml(destination) : '') + '</p><p>' + escapeHtml(detail.route || '') + '</p><ul>' + lines + '</ul><p>' + escapeHtml(getPriceFrom(bookingTour)) + '</p><div class="tour-actions"><button class="tour-btn" type="button" onclick="openDetailModal(\'' + escapeHtml(tour.id) + '\')">Itinerary</button>' + fullPage + '<button class="tour-btn primary" type="button" onclick="openBooking(' + booking + ')">Book Now</button></div></div></article>';
       }).join('');
     }
 
@@ -1964,14 +2001,17 @@
       const eventHtml = events.map(function (ev) {
         const related = (window.BM_WINTER.tours || []).find(function (tour) { return tour.id === ev.relatedTourId; });
         const href = related && related.page ? related.page : '/winter-mongolia.html';
-        const booking = escapeHtml(JSON.stringify({
+        const bookingTour = {
           id: ev.relatedTourId,
           name: String(ev.title || '').replace(/'/g, ''),
           durationLabel: (related && related.durationLabel) || 'November – April',
-          priceMode: 'ask',
+          days: related && related.durationMin,
+          daysMax: related && related.durationMax,
+          region: 'winter',
           dates: ['November – April']
-        }));
-        return '<article class="tour-card" style="margin-bottom:12px"><div class="tour-body"><span class="tour-badge">WINTER EVENT</span><h3 class="tour-title">' + escapeHtml(ev.title) + '</h3><p>' + escapeHtml(ev.destination) + ' · ' + escapeHtml(ev.startDate) + ' – ' + escapeHtml(ev.endDate) + '</p><p>' + escapeHtml(ev.summary) + '</p><div class="tour-actions"><a class="tour-btn" href="' + escapeHtml(href) + '">View Details</a><button class="tour-btn primary" type="button" onclick="openBooking(' + booking + ')">Ask Quote</button></div></div></article>';
+        };
+        const booking = escapeHtml(JSON.stringify(bookingTour));
+        return '<article class="tour-card" style="margin-bottom:12px"><div class="tour-body"><span class="tour-badge">WINTER EVENT</span><h3 class="tour-title">' + escapeHtml(ev.title) + '</h3><p>' + escapeHtml(ev.destination) + ' · ' + escapeHtml(ev.startDate) + ' – ' + escapeHtml(ev.endDate) + '</p><p>' + escapeHtml(ev.summary) + '</p><p>' + escapeHtml(getPriceFrom(bookingTour)) + '</p><div class="tour-actions"><a class="tour-btn" href="' + escapeHtml(href) + '">View Details</a><button class="tour-btn primary" type="button" onclick="openBooking(' + booking + ')">Book Now</button></div></div></article>';
       }).join('');
       box.innerHTML = '<div class="section-head" style="margin:8px 0 14px"><h3>Winter tour routes</h3></div>' + winterRouteArticles() +
         '<div class="section-head" style="margin:8px 0 14px"><h3>Winter events, November – April</h3><p>Exact festival days are confirmed when you book.</p></div>' + eventHtml;
@@ -2011,7 +2051,7 @@
             </div>
             <div class="detail-price">${getPriceFrom(t)}</div>
             <div class="small-note">${itineraryDailyNote(t)}</div>
-            <div class="small-note">2027 SEASON · one traveler is a quote.</div>
+            <div class="small-note">${(window.BMPricing && window.BMPricing.isDayTrip && window.BMPricing.isDayTrip(t)) ? 'Per person for this 1-day tour.' : '2027 SEASON · one traveler is a quote.'}</div>
             <div class="small-note">${i18n('td_private_note','Private or group joining possible • Dates confirmed before payment.')}</div>
             <div class="small-note">${i18n('td_seats_note','Limited seats • Ask for final room and vehicle availability.')}</div>
             <div class="tour-actions">
@@ -2033,8 +2073,10 @@
         const prices = (!priced || priced.quote)
           ? '<span class="tier-price">Request a Quote</span>'
           : '<span class="tier-price">' + formatPrice(priced.daily) + ' / person / day</span>'
-            + '<span class="tier-line">' + formatPrice(priced.perPerson) + ' / person for ' + priced.days + ' days</span>'
-            + '<span class="tier-line">' + formatPrice(priced.total) + ' for ' + priced.travelers + ' travelers</span>';
+            + '<span class="tier-line">' + personSpan(priced) + '</span>'
+            + '<span class="tier-line">' + (priced.daysMax > priced.days
+              ? formatPrice(priced.total) + '–' + formatPrice(priced.totalMax) + ' for ' + priced.travelers + ' travelers'
+              : formatPrice(priced.total) + ' for ' + priced.travelers + ' travelers') + '</span>';
         return '<button type="button" class="tier-box ' + id + (selected ? ' selected' : '') + '" aria-pressed="' + (selected ? 'true' : 'false') + '" onclick="selectTravelPackage(\'' + id + '\')"><strong>' + name + '</strong><div>' + (detail[id] || '') + '</div>' + prices + '</button>';
       }).join('');
     }
@@ -2070,7 +2112,9 @@
       if (activeDetailId !== id) activePackage = 'standard';
       activeDetailId = id;
       const pricedFour = offerFor(tour, 4);
-      const perDay = (!pricedFour || pricedFour.quote) ? 'Request a Quote' : `${formatPrice(pricedFour.perPerson)} per person for ${pricedFour.days} days (${formatPrice(pricedFour.daily)} per person per day, 4+ travelers).`;
+      const perDay = (window.BMPricing && window.BMPricing.isDayTrip && window.BMPricing.isDayTrip(tour))
+        ? window.BMPricing.publicLine(tour)
+        : (!pricedFour || pricedFour.quote) ? 'Request a Quote' : `${personSpan(pricedFour)} (${formatPrice(pricedFour.daily)} per person per day, 4+ travelers).`;
       const routeImage = tour.routeImage || `images/tour/marshrut/${tour.code}.jpg`;
       const modalHtml = `
         <div class="detail-topline">
@@ -2110,6 +2154,9 @@
               <option value="3"${selectedPeople === '3' ? ' selected' : ''}>3 people</option>
               <option value="4"${selectedPeople === '4' ? ' selected' : ''}>4 people</option>
               <option value="5+"${selectedPeople === '5+' ? ' selected' : ''}>5+ people</option>
+              <option value="6"${selectedPeople === '6' ? ' selected' : ''}>6 people</option>
+              <option value="8"${selectedPeople === '8' ? ' selected' : ''}>8 people</option>
+              <option value="10"${selectedPeople === '10' ? ' selected' : ''}>10 people</option>
             </select>
           </label>
           <p class="small-note">This itinerary’s price is already calculated for the days above. You do not need to multiply it yourself.</p>
@@ -2322,7 +2369,10 @@
       const priced = activeTour ? packageOffer(activeTour, peopleValue, activePackage) : null;
       if(priced && !priced.quote){
         const name = priced.packageName || packageLabel();
-        priceInput.value = `${name} · ${formatPrice(priced.perPerson)} / person for ${priced.days} days · ${formatPrice(priced.total)} for ${priced.travelers} travelers · ${formatPrice(priced.daily)} / person / day`;
+        const groupTotal = priced.daysMax > priced.days
+          ? `${formatPrice(priced.total)}–${formatPrice(priced.totalMax)} for ${priced.travelers} travelers`
+          : `${formatPrice(priced.total)} for ${priced.travelers} travelers`;
+        priceInput.value = `${name} · ${personSpan(priced)} · ${groupTotal} · ${formatPrice(priced.daily)} / person / day`;
       } else {
         priceInput.value = 'Request a Quote';
       }

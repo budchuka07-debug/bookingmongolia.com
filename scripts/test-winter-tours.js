@@ -17,7 +17,10 @@ const pages = [
 const scripts = ["js/winter-tours.js", "js/winter-tours-i18n.js", "css/winter-tours.css"];
 const blob = pages.concat(scripts).map(read).join("\n");
 
-assert.ok(!/\$\s?\d/.test(blob), "dollar price");
+assert.ok(read("winter-tours/khuvsgul-winter-adventure.html").includes("$950–$1,330"), "khuvsgul winter price");
+assert.ok(read("winter-tours/khentii-chinggis-khan.html").includes("$570–$760"), "khentii winter price");
+assert.ok(read("winter-tours/central-mongolia-winter.html").includes("$950–$1,140"), "central winter price");
+assert.ok(read("winter-tours/terelj-winter.html").includes("$190–$380"), "terelj winter price");
 assert.ok(!/\bUSD\s*\d/.test(blob), "usd price");
 assert.ok(!/insurance is included/i.test(blob), "insurance is included");
 assert.ok(!/\b\d{1,2}:\d{2}\b/.test(blob), "clock or flight time");
