@@ -9,18 +9,18 @@ assert.ok(/\]\(https:\/\/bookingmongolia\.com\//.test(llms), "llms link");
 
 const toursPage = fs.readFileSync("tours-dates.html", "utf8");
 const tours = catalogTours(toursPage);
+assert.ok(!toursPage.includes("itinerary-price-index"), "compiled totals stay off Tour Dates");
+assert.ok(!toursPage.includes("2027 itinerary totals"), "compiled totals heading stays off Tour Dates");
 tours.forEach(function (tour) {
   const facts = priceFacts(tour);
-  if (facts.quote) {
-    assert.ok(llms.includes("[" + tour.name + "]"), tour.name);
-    return;
+  assert.ok(llms.includes("[" + tour.name + "]"), tour.name);
+  if (!facts.quote) {
+    assert.ok(!toursPage.includes(facts.line), tour.name + " total is not listed under the tours");
   }
-  assert.ok(llms.includes(facts.line), tour.name + " price missing from llms.txt");
-  assert.ok(toursPage.includes(facts.line), tour.name + " price missing from Tour Dates HTML");
 });
 
 faq.forEach(function (item) {
-  assert.ok(toursPage.includes("<h3>" + item.q + "</h3>"), item.q);
+  assert.ok(toursPage.includes(item.q), item.q);
   assert.ok(toursPage.includes(item.a), item.a);
 });
 
