@@ -158,8 +158,8 @@ assert.ok(gerPage.includes("Starting at $35,000"));
 assert.ok(gerPage.includes("/brand-store/product/traditional-ereen-ger"));
 assert.ok(gerPage.includes("/brand-store/product/luxury-hand-carved-ger"));
 assert.ok(gerPage.includes(SHIPPING));
-assert.ok(!gerPage.includes("og:image"));
-assert.ok(!/khuvsgul|miniature|destinations\/|images\/tour/i.test(gerPage));
+assert.ok(gerPage.includes('property="og:image" content="https://bookingmongolia.com/images/mongolian-ger/ereen/finished-white-gers.jpg"'));
+assert.ok(!/khuvsgul|miniature|destinations\/|images\/tour|images\/pay/i.test(gerPage));
 assert.ok(gerPage.includes("https://schema.org/PreOrder"));
 assert.ok(!gerPage.includes("InStock"));
 assert.ok(!gerPage.includes("waiting for the manufacturer's upload"));
@@ -167,8 +167,8 @@ assert.ok(gerPage.includes("/images/mongolian-ger/ereen/finished-white-gers.jpg"
 assert.ok(gerPage.includes("/images/mongolian-ger/crown-ring/dragon-toono-closeup.jpg"));
 
 const productPage = read("brand-store/product.html");
-assert.ok(!productPage.includes("og:image"));
-assert.ok(!/images\/(?:destinations|tour|hero|experiences)/.test(productPage));
+assert.ok(productPage.includes('property="og:image" content="https://bookingmongolia.com/images/brand/booking-mongolia-logo.png"'));
+assert.ok(!/images\/(?:destinations|tour|hero|experiences|pay)/.test(productPage));
 
 const expectedPhotos = {
   ereen: ["finished-white-gers.jpg", "orange-frame-and-painted-door.jpg", "painted-toono-and-doors.jpg"],

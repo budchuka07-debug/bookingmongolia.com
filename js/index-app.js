@@ -199,11 +199,11 @@ const SUPABASE_URL = "https://ebpjetcuabubihzximbb.supabase.co";
 
     return `
       <div class="listing-gallery" id="${cardId}">
-        <img src="${mainImg}" alt="${alt}" class="listing-main-image" onclick="openImageLightbox('${String(mainImg).replace(/'/g, "\'")}')" onerror="this.onerror=null;this.src='${fallback}'">
+        <img src="${mainImg}" alt="${alt}" class="listing-main-image" loading="lazy" decoding="async" onclick="openImageLightbox('${String(mainImg).replace(/'/g, "\'")}')" onerror="this.onerror=null;this.src='${fallback}'">
         ${safeGallery.length > 1 ? `
           <div class="listing-thumbs">
             ${safeGallery.map((img, imgIndex) => `
-              <img src="${img}" alt="${alt} thumbnail ${imgIndex + 1}" class="${imgIndex === 0 ? 'active' : ''}" onclick="changeGalleryImage('${cardId}', '${String(img).replace(/'/g, "\'")}', this)" onerror="this.onerror=null;this.src='${fallback}'">
+              <img src="${img}" alt="${alt} thumbnail ${imgIndex + 1}" class="${imgIndex === 0 ? 'active' : ''}" loading="lazy" decoding="async" onclick="changeGalleryImage('${cardId}', '${String(img).replace(/'/g, "\'")}', this)" onerror="this.onerror=null;this.src='${fallback}'">
             `).join('')}
           </div>
         ` : ''}
@@ -500,6 +500,7 @@ const SUPABASE_URL = "https://ebpjetcuabubihzximbb.supabase.co";
   }).join('');
 
   renderHotelMap(items);
+  if (window.bmDebugPerf) window.bmDebugPerf("hotels-rendered");
 }
 
   function applyHotelFilters() {
@@ -670,7 +671,7 @@ async function loadGuides() {
   wrap.innerHTML = data.length
     ? data.map(item => `
       <article class="card listing-card">
-        <img src="${item.profile_image_url || fallbackImage}" alt="${item.full_name || 'Guide'}" onerror="this.onerror=null;this.src='${fallbackImage}'">
+        <img src="${item.profile_image_url || fallbackImage}" alt="${item.full_name || 'Guide'}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackImage}'">
         <div class="card-body">
           <span class="tag">${item.guide_type || 'Local Guide'}</span>
           <h3>${item.full_name || ''}</h3>
@@ -898,6 +899,8 @@ async function loadCars() {
     `;
   }).join('');
 
+  if (window.bmDebugPerf) window.bmDebugPerf("cars-rendered");
+
   if (window.BMShare) {
     container.querySelectorAll('.bm-share-btn').forEach((btn) => window.BMShare.bindButton(btn));
   }
@@ -1085,7 +1088,7 @@ async function loadCars() {
     const urls = getCommunityImageUrls(item);
     if (!urls.length) return '';
     const cls = urls.length === 1 ? 'community-image-grid one' : 'community-image-grid';
-    return `<div class="${cls}">${urls.map(url => `<img src="${escapeAttr(url)}" alt="${escapeAttr(title)}" onclick="openImageLightbox('${escapeAttr(url)}')" onerror="this.style.display='none'">`).join('')}</div>`;
+    return `<div class="${cls}">${urls.map(url => `<img src="${escapeAttr(url)}" alt="${escapeAttr(title)}" loading="lazy" decoding="async" onclick="openImageLightbox('${escapeAttr(url)}')" onerror="this.style.display='none'">`).join('')}</div>`;
   }
 
   function renderCommunityPost(item) {
@@ -1577,6 +1580,35 @@ document.addEventListener('DOMContentLoaded', () => {
       applyHotelFilters();
     });
   });
+
+  // #region agent log
+  function bmDebugPerf(reason) {
+    try {
+      var host = location.hostname;
+      if (host !== "localhost" && host !== "127.0.0.1") return;
+      var imgs = document.images;
+      var eagerBelow = 0;
+      var lazy = 0;
+      var hotelLazy = 0;
+      var hotelEager = 0;
+      for (var i = 0; i < imgs.length; i++) {
+        var img = imgs[i];
+        var top = img.getBoundingClientRect().top + window.scrollY;
+        var isLazy = img.loading === "lazy";
+        if (isLazy) lazy++;
+        else if (top > window.innerHeight + 800) eagerBelow++;
+        if (img.closest && img.closest("#hotel-list, #car-list")) {
+          if (isLazy) hotelLazy++;
+          else hotelEager++;
+        }
+      }
+      var nav = performance.getEntriesByType("navigation")[0];
+      fetch("http://127.0.0.1:7690/ingest/7f1e1ad5-954e-4ae5-a958-e6ce406b064d", { method: "POST", headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "87972a" }, body: JSON.stringify({ sessionId: "87972a", runId: "post-fix", hypothesisId: "H1", location: "js/index-app.js:bmDebugPerf", message: reason, data: { eagerBelow: eagerBelow, lazy: lazy, hotelLazy: hotelLazy, hotelEager: hotelEager, imgCount: imgs.length, loadEventEnd: nav ? Math.round(nav.loadEventEnd) : null }, timestamp: Date.now() }) }).catch(function () {});
+    } catch (e) {}
+  }
+  window.bmDebugPerf = bmDebugPerf;
+  window.addEventListener("load", function () { bmDebugPerf("window-load"); });
+  // #endregion
 
   loadHotels();
   loadCars();
