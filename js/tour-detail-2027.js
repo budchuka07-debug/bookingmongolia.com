@@ -47,7 +47,7 @@
     dateHtml +
     "<label>Travelers <select data-party><option>2</option><option>3</option><option selected>4</option><option>5</option><option>1</option></select></label>" +
     "<p data-result></p>" +
-    "<p><a style=\"display:inline-block;background:#8a5a2b;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;margin-right:8px\" href=\"/tours-dates.html#calendar-list\">Book Now</a>" +
+    "<p><a style=\"display:inline-block;background:#8a5a2b;color:#fff;text-decoration:none;border-radius:999px;padding:10px 16px;margin-right:8px\" href=\"/tours-dates#calendar-list\">Book Now</a>" +
     "<a style=\"display:inline-block;border:1px solid #8a5a2b;color:#8a5a2b;text-decoration:none;border-radius:999px;padding:10px 16px\" href=\"https://wa.me/97690283039\" target=\"_blank\" rel=\"noopener\">WhatsApp</a></p>";
 
   var select = root.querySelector("[data-party]");

@@ -393,7 +393,7 @@ const SUPABASE_URL = "https://ebpjetcuabubihzximbb.supabase.co";
           <div>${item.location || item.destination || ''}</div>
           ${showPrice ? `<div style="margin-top:4px;color:#15803d;font-weight:700;">${item.price}</div>` : ''}
           <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px;">
-            <a href="hotel-detail.html?id=${encodeURIComponent(item.id)}" style="color:#0d3b66;font-weight:700;">View details</a>
+            <a href="/hotel-detail?id=${encodeURIComponent(item.id)}" style="color:#0d3b66;font-weight:700;">View details</a>
             <button type="button" style="border:0;background:#0d3b66;color:#fff;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer;" onclick='openHotelPriceInquiry(JSON.parse(decodeURIComponent("${stayPayload}")))'>Ask Price & Room Information</button>
           </div>
         </div>
@@ -488,7 +488,7 @@ const SUPABASE_URL = "https://ebpjetcuabubihzximbb.supabase.co";
 
           <div class="hotel-booking-actions acc-booking-bar">
             <button type="button" class="hotel-mini-btn primary" onclick="openHotelPriceInquiry(JSON.parse(decodeURIComponent('${stayPayload}')))">Ask Price & Room Information</button>
-            <a class="hotel-mini-btn primary" href="hotel-detail.html?id=${encodeURIComponent(item.id)}">View details</a>
+            <a class="hotel-mini-btn primary" href="/hotel-detail?id=${encodeURIComponent(item.id)}">View details</a>
             ${phoneLink ? `<a class="hotel-mini-btn" href="${phoneLink}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
             ${item.phone ? `<a class="hotel-mini-btn" href="tel:${String(item.phone).replace(/\s/g, '')}">Call</a>` : ''}
             ${mapsUrl ? `<a class="hotel-mini-btn" href="${mapsUrl}" target="_blank" rel="noopener">Google Maps</a>` : ''}
@@ -694,7 +694,7 @@ async function loadGuides() {
             ${item.email ? `<span class="pill">✉️ ${item.email}</span>` : ''}
           </div>
           <div class="listing-actions" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-primary" href="guide-detail.html?id=${encodeURIComponent(item.id)}">View profile &amp; reviews</a>
+            <a class="btn btn-primary" href="/guide-detail?id=${encodeURIComponent(item.id)}">View profile &amp; reviews</a>
           </div>
         </div>
       </article>
@@ -845,10 +845,10 @@ async function loadCars() {
     const rate = formatRate(item.daily_rate);
     const seats = formatSeats(item.seats);
     const phone = formatPhone(item.phone);
-    const profileUrl = `driver-detail.html?id=${encodeURIComponent(item.id)}`;
+    const profileUrl = `/driver-detail?id=${encodeURIComponent(item.id)}`;
     const anchorId = carAnchorIds[index];
     // Share exact vehicle deep link on the homepage, e.g. https://bookingmongolia.com/#car-hiace-01
-    const shareUrl = `${window.location.origin}/car-rental.html#${anchorId}`;
+    const shareUrl = `${window.location.origin}/car-rental#${anchorId}%60;
     const stats = reviewStats[String(item.id)] || { count: 0, avg: null };
     const phoneDigits = phone ? phone.replace(/[^0-9+]/g, '') : '';
     const phoneHref = phoneDigits
@@ -1109,7 +1109,7 @@ async function loadCars() {
     const liked = !!communityState.userLiked[item.id];
     const comments = communityState.comments[item.id] || [];
 
-    const shareUrl = `${window.location.origin}/travel-hub.html#community-post-${postId}`;
+    const shareUrl = `${window.location.origin}/travel-hub#community-post-${postId}%60;
     const shareTitle = item.title || (item.type === 'sharing' ? 'Looking for travel partners' : 'Traveler story');
 
     return `

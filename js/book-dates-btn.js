@@ -101,7 +101,7 @@
 
     var a = document.createElement("a");
     a.id = "bm-book-dates-btn";
-    a.href = "/tours-dates.html";
+    a.href = "/tours-dates";
     a.setAttribute("aria-label", "Check tour dates and book");
     a.textContent = "Check Dates & Book";
     document.body.appendChild(a);

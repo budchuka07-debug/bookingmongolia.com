@@ -250,7 +250,7 @@ exports.handler = async (event) => {
       if (guestName) params.set("name", guestName);
       if (guestCountry) params.set("country", guestCountry);
       if (bookingRef) params.set("ref", bookingRef);
-      const link = `${siteOrigin}/review.html?${params.toString()}`;
+      const link = `${siteOrigin}/review?${params.toString()}`;
 
       return json(200, { ok: true, invite, link });
     }

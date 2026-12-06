@@ -5,55 +5,84 @@
 Booking Mongolia answers questions about Mongolia tours, the Gobi Desert, Khuvsgul Lake, Tsaatan reindeer herders, Altai Tavan Bogd, and Naadam.
 
 ## Contact
-- [Contact Booking Mongolia](https://bookingmongolia.com/contact.html): WhatsApp +976 90283039, email bookingmongoliatour@gmail.com, Ulaanbaatar, Mongolia.
-- [About](https://bookingmongolia.com/about.html): English. [회사 소개](https://bookingmongolia.com/about-ko.html): Korean.
+- [Contact Booking Mongolia](https://bookingmongolia.com/contact): WhatsApp +976 90283039, email bookingmongoliatour@gmail.com, Ulaanbaatar, Mongolia.
+- [About](https://bookingmongolia.com/about): English. [회사 소개](https://bookingmongolia.com/about-ko): Korean.
 - [B2B partnerships](https://bookingmongolia.com/b2b-partnership): Booking Mongolia introduces Mongolia to international agencies, tour operators, DMCs, and corporate organizers and offers local ground handling.
 
 ## Tours
-- [Tour Dates](https://bookingmongolia.com/tours-dates.html): every published tour. The price is on that tour.
-- [Gobi Highlights 5 Days](https://bookingmongolia.com/tours-dates.html#tour-gobi-highlights-5d): 5 days. The price is on that tour.
-- [Gobi Classic 7 Days](https://bookingmongolia.com/tours/gobi-desert-tour.html): 7 days. The price is on that tour.
-- [Deep Gobi Expedition 10 Days](https://bookingmongolia.com/tours-dates.html#tour-deep-gobi-10d): 10 days. The price is on that tour.
-- [Gobi + Central 7 Days](https://bookingmongolia.com/tours-dates.html#tour-gobi-central-7d): 7 days. The price is on that tour.
-- [Central Mongolia 5 Days](https://bookingmongolia.com/tours/central-mongolia-tour.html): 5 days. The price is on that tour.
-- [Orkhon Valley 5 Days](https://bookingmongolia.com/tours-dates.html#tour-orkhon-valley-5d): 5 days. The price is on that tour.
-- [Kharkhorum & Erdene Zuu 3 Days](https://bookingmongolia.com/tours-dates.html#tour-kharkhorum-3d): 3 days. The price is on that tour.
-- [Amarbayasgalant + Aglag 4 Days](https://bookingmongolia.com/tours-dates.html#tour-amar-aglag-4d): 4 days. The price is on that tour.
-- [Khangai Adventure 7 Days](https://bookingmongolia.com/tours-dates.html#tour-khangai-adventure-7d): 7 days. The price is on that tour.
-- [Tsenkher + Khorgo 5 Days](https://bookingmongolia.com/tours-dates.html#tour-tsenkher-khorgo-5d): 5 days. The price is on that tour.
-- [Horse Riding Steppe 3 Days](https://bookingmongolia.com/tours-dates.html#tour-horse-steppe-3d): 3 days. The price is on that tour.
-- [Nomadic Horse Tour 5 Days](https://bookingmongolia.com/tours-dates.html#tour-horse-nomad-5d): 5 days. The price is on that tour.
-- [Mountain Horse Trek 7 Days](https://bookingmongolia.com/tours-dates.html#tour-mountain-horse-7d): 7 days. The price is on that tour.
-- [English Immersion Nature 7 Days](https://bookingmongolia.com/tours/english-immersion-tour.html): 7 days. The price is on that tour.
-- [Khuvsgul Lake 5 Days](https://bookingmongolia.com/tours/khuvsgul-lake-tour.html): 5 days. The price is on that tour.
-- [Northern Khuvsgul 7 Days](https://bookingmongolia.com/tours-dates.html#tour-khuvsgul-north-7d): 7 days. The price is on that tour.
-- [Taiga Reindeer 7 Days](https://bookingmongolia.com/tours/reindeer-taiga-tour.html): 7 days. The price is on that tour.
-- [Altai Tavan Bogd 7 Days](https://bookingmongolia.com/tours/altai-tavan-bogd-tour.html): 7 days. The price is on that tour.
-- [Western Mongolia Ultimate 9 Days](https://bookingmongolia.com/tours-dates.html#tour-western-ultimates-9d): 9 days. The price is on that tour.
-- [VIP Helicopter Expedition](https://bookingmongolia.com/vip-helicopter-expedition.html): 1 days. The price is on that tour.
-- [VIP Mongolia Signature 5 Days](https://bookingmongolia.com/tours-dates.html#tour-vip-grand-5d): 5 days. The price is on that tour.
-- [Ultimate Mongolia Loop 14 Days (Gobi + Khuvsgul)](https://bookingmongolia.com/tours-dates.html#tour-gobi-khuvsgul-loop-14d): 14 days. The price is on that tour.
-- [Ultimate Mongolia Comfort Loop 14 Days](https://bookingmongolia.com/tours-dates.html#tour-gobi-khuvsgul-comfort-14d): 14 days. The price is on that tour.
-- [Central + Gobi Classic 10 Days](https://bookingmongolia.com/tours-dates.html#tour-central-gobi-classic-10d): 10 days. The price is on that tour.
-- [Terelj Horse Riding & Nature 2 Days](https://bookingmongolia.com/tours-dates.html#tour-terelj-horse-nature-2d): 2 days. The price is on that tour.
-- [Authentic Nomadic Life 4 Days (Hustai + Elsen Tasarkhai)](https://bookingmongolia.com/tours-dates.html#tour-hustai-nomad-elsen-4d): 4 days. The price is on that tour.
-- [Naadam Festival + Terelj 3 Days](https://bookingmongolia.com/tours-dates.html#tour-naadam-terelj-3d): 3 days. The price is on that tour.
-- [Naadam Festival + Gobi 7 Days](https://bookingmongolia.com/tours-dates.html#tour-naadam-gobi-7d): 7 days. The price is on that tour.
-- [Naadam Festival + Khuvsgul 8 Days](https://bookingmongolia.com/tours-dates.html#tour-naadam-khuvsgul-8d): 8 days. The price is on that tour.
-- [Gobi by Flight 5 Days](https://bookingmongolia.com/tours-dates.html#tour-gobi-flight-5d): 5 days. The price is on that tour.
-- [Khuvsgul by Flight 5 Days](https://bookingmongolia.com/tours-dates.html#tour-khuvsgul-flight-5d): 5 days. The price is on that tour.
-- [Gobi + Khuvsgul Flight Combo 10 Days](https://bookingmongolia.com/tours-dates.html#tour-gobi-khuvsgul-flight-10d): 10 days. The price is on that tour.
+- [Tour Dates](https://bookingmongolia.com/tours-dates): every published tour. The price is on that tour.
+- [Gobi Highlights 5 Days](https://bookingmongolia.com/tours-dates#tour-gobi-highlights-5d): 5 days. The price is on that tour.
+- [Gobi Classic 7 Days](https://bookingmongolia.com/tours/gobi-desert-tour): 7 days. The price is on that tour.
+- [Deep Gobi Expedition 10 Days](https://bookingmongolia.com/tours-dates#tour-deep-gobi-10d): 10 days. The price is on that tour.
+- [Gobi + Central 7 Days](https://bookingmongolia.com/tours-dates#tour-gobi-central-7d): 7 days. The price is on that tour.
+- [Central Mongolia 5 Days](https://bookingmongolia.com/tours/central-mongolia-tour): 5 days. The price is on that tour.
+- [Orkhon Valley 5 Days](https://bookingmongolia.com/tours-dates#tour-orkhon-valley-5d): 5 days. The price is on that tour.
+- [Kharkhorum & Erdene Zuu 3 Days](https://bookingmongolia.com/tours-dates#tour-kharkhorum-3d): 3 days. The price is on that tour.
+- [Amarbayasgalant + Aglag 4 Days](https://bookingmongolia.com/tours-dates#tour-amar-aglag-4d): 4 days. The price is on that tour.
+- [Khangai Adventure 7 Days](https://bookingmongolia.com/tours-dates#tour-khangai-adventure-7d): 7 days. The price is on that tour.
+- [Tsenkher + Khorgo 5 Days](https://bookingmongolia.com/tours-dates#tour-tsenkher-khorgo-5d): 5 days. The price is on that tour.
+- [Horse Riding Steppe 3 Days](https://bookingmongolia.com/tours-dates#tour-horse-steppe-3d): 3 days. The price is on that tour.
+- [Nomadic Horse Tour 5 Days](https://bookingmongolia.com/tours-dates#tour-horse-nomad-5d): 5 days. The price is on that tour.
+- [Mountain Horse Trek 7 Days](https://bookingmongolia.com/tours-dates#tour-mountain-horse-7d): 7 days. The price is on that tour.
+- [English Immersion Nature 7 Days](https://bookingmongolia.com/tours/english-immersion-tour): 7 days. The price is on that tour.
+- [Khuvsgul Lake 5 Days](https://bookingmongolia.com/tours/khuvsgul-lake-tour): 5 days. The price is on that tour.
+- [Northern Khuvsgul 7 Days](https://bookingmongolia.com/tours-dates#tour-khuvsgul-north-7d): 7 days. The price is on that tour.
+- [Taiga Reindeer 7 Days](https://bookingmongolia.com/tours/reindeer-taiga-tour): 7 days. The price is on that tour.
+- [Altai Tavan Bogd 7 Days](https://bookingmongolia.com/tours/altai-tavan-bogd-tour): 7 days. The price is on that tour.
+- [Western Mongolia Ultimate 9 Days](https://bookingmongolia.com/tours-dates#tour-western-ultimates-9d): 9 days. The price is on that tour.
+- [VIP Helicopter Expedition](https://bookingmongolia.com/vip-helicopter-expedition): 1 days. The price is on that tour.
+- [VIP Mongolia Signature 5 Days](https://bookingmongolia.com/tours-dates#tour-vip-grand-5d): 5 days. The price is on that tour.
+- [Ultimate Mongolia Loop 14 Days (Gobi + Khuvsgul)](https://bookingmongolia.com/tours-dates#tour-gobi-khuvsgul-loop-14d): 14 days. The price is on that tour.
+- [Ultimate Mongolia Comfort Loop 14 Days](https://bookingmongolia.com/tours-dates#tour-gobi-khuvsgul-comfort-14d): 14 days. The price is on that tour.
+- [Central + Gobi Classic 10 Days](https://bookingmongolia.com/tours-dates#tour-central-gobi-classic-10d): 10 days. The price is on that tour.
+- [Terelj Horse Riding & Nature 2 Days](https://bookingmongolia.com/tours-dates#tour-terelj-horse-nature-2d): 2 days. The price is on that tour.
+- [Authentic Nomadic Life 4 Days (Hustai + Elsen Tasarkhai)](https://bookingmongolia.com/tours-dates#tour-hustai-nomad-elsen-4d): 4 days. The price is on that tour.
+- [Naadam Festival + Terelj 3 Days](https://bookingmongolia.com/tours-dates#tour-naadam-terelj-3d): 3 days. The price is on that tour.
+- [Naadam Festival + Gobi 7 Days](https://bookingmongolia.com/tours-dates#tour-naadam-gobi-7d): 7 days. The price is on that tour.
+- [Naadam Festival + Khuvsgul 8 Days](https://bookingmongolia.com/tours-dates#tour-naadam-khuvsgul-8d): 8 days. The price is on that tour.
+- [Gobi by Flight 5 Days](https://bookingmongolia.com/tours-dates#tour-gobi-flight-5d): 5 days. The price is on that tour.
+- [Khuvsgul by Flight 5 Days](https://bookingmongolia.com/tours-dates#tour-khuvsgul-flight-5d): 5 days. The price is on that tour.
+- [Gobi + Khuvsgul Flight Combo 10 Days](https://bookingmongolia.com/tours-dates#tour-gobi-khuvsgul-flight-10d): 10 days. The price is on that tour.
 - [Winter Mongolia](https://bookingmongolia.com/winter-mongolia): each winter tour shows its own 2027 price.
 
 ## Places and guides
-- [Destinations](https://bookingmongolia.com/destinations.html): Khuvsgul, Gobi, Arkhangai, Khentii, Bayan-Ulgii and other published province pages.
-- [Travel guide](https://bookingmongolia.com/travel-guide.html): seasons, food, ger life, money, safety and self-drive.
-- [Visa information](https://bookingmongolia.com/visa-requirements.html): visa notes for travelers.
-- [Hotels](https://bookingmongolia.com/hotels.html): hotels, ger camps and family stays.
+- [Destinations](https://bookingmongolia.com/destinations): Khuvsgul, Gobi, Arkhangai, Khentii, Bayan-Ulgii and other published province pages.
+- [Travel guide](https://bookingmongolia.com/travel-guide): seasons, food, ger life, money, safety and self-drive.
+- [Visa information](https://bookingmongolia.com/visa-requirements): visa notes for travelers.
+- [Hotels](https://bookingmongolia.com/hotels): hotels, ger camps and family stays.
 
 ## Mongolia Brand Store
 - [Brand Store](https://bookingmongolia.com/brand-store): products made in Mongolia. A product is shown only after Booking Mongolia approves it. The page has no checkout.
 
 ## Optional
-- [Gallery](https://bookingmongolia.com/gallery.html): travel photographs.
-- [Videos](https://bookingmongolia.com/videos.html): Mongolia travel videos.
+- [Gallery](https://bookingmongolia.com/gallery): travel photographs.
+- [Videos](https://bookingmongolia.com/videos): Mongolia travel videos.
+
+## Published places
+- [Khuvsgul](https://bookingmongolia.com/destinations/khuvsgul)
+- [Bayan-Ulgii](https://bookingmongolia.com/destinations/bayan-ulgii)
+- [Umnugovi](https://bookingmongolia.com/destinations/umnugovi)
+- [Arkhangai](https://bookingmongolia.com/destinations/arkhangai)
+- [Tuv](https://bookingmongolia.com/destinations/tuv)
+- [Khentii](https://bookingmongolia.com/destinations/khentii)
+- [Selenge](https://bookingmongolia.com/destinations/selenge)
+- [Dundgovi](https://bookingmongolia.com/destinations/dundgovi)
+- [Uvurkhangai](https://bookingmongolia.com/destinations/uvurkhangai)
+- [Nomadic culture](https://bookingmongolia.com/guide/nomadic-culture)
+- [Mongolian food](https://bookingmongolia.com/guide/mongolian-food)
+- [Ger daily life](https://bookingmongolia.com/guide/mongolian-ger-daily-life)
+- [Religion and traditions](https://bookingmongolia.com/guide/religion-traditions)
+- [Shamanism](https://bookingmongolia.com/guide/shamanism-spiritual-culture)
+- [Shows and entertainment](https://bookingmongolia.com/guide/shows-entertainment-in-mongolia)
+- [Transport](https://bookingmongolia.com/guide/transport-reality)
+- [Weather and seasons](https://bookingmongolia.com/guide/weather-seasons)
+- [Money and currency](https://bookingmongolia.com/guide/money-currency)
+- [Wildlife](https://bookingmongolia.com/guide/mongolia-wildlife-guide)
+- [Safety](https://bookingmongolia.com/guide/safety-guide)
+- [Self-drive](https://bookingmongolia.com/guide/self-drive)
+- [Ulaanbaatar airport bus](https://bookingmongolia.com/guide/ulaanbaatar-airport-bus)
+- [Winter tours](https://bookingmongolia.com/winter-tours)
+- [Khuvsgul winter](https://bookingmongolia.com/winter-tours/khuvsgul-winter-adventure)
+- [Khentii winter](https://bookingmongolia.com/winter-tours/khentii-chinggis-khan)
+- [Central Mongolia winter](https://bookingmongolia.com/winter-tours/central-mongolia-winter)
+- [Terelj winter](https://bookingmongolia.com/winter-tours/terelj-winter)

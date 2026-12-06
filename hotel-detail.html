@@ -58,10 +58,10 @@
 </head>
 <body>
   <div class="wrap">
-    <p id="profile-note">This page loads one stay from the <a href="/hotels.html">hotels and ger camps list</a>. Location, rooms, and guest reviews appear after you open a property. The list includes city hotels, tourist ger camps, lodges, and nomadic family stays.</p>
+    <p id="profile-note">This page loads one stay from the <a href="/hotels">hotels and ger camps list</a>. Location, rooms, and guest reviews appear after you open a property. The list includes city hotels, tourist ger camps, lodges, and nomadic family stays.</p>
     <div class="top">
-      <a class="btn btn-outline" href="/hotels.html">← Back to directory</a>
-      <a class="btn btn-primary" href="/contact.html">Contact Booking Mongolia</a>
+      <a class="btn btn-outline" href="/hotels">← Back to directory</a>
+      <a class="btn btn-primary" href="/contact">Contact Booking Mongolia</a>
     </div>
     <div id="hotel-detail" class="card">
       <div class="body">
@@ -183,8 +183,8 @@
             ${data.phone ? `<a class="btn btn-outline" href="tel:${escapeHtml(String(data.phone).replace(/\s/g, ""))}">Call</a>` : ""}
             ${mapsUrl ? `<a class="btn btn-outline" href="${escapeHtml(mapsUrl)}" target="_blank" rel="noopener">Google Maps</a>` : ""}
             ${data.email ? `<a class="btn btn-outline" href="mailto:${escapeHtml(data.email)}">Email</a>` : ""}
-            <a class="btn btn-outline" href="/contact.html">Contact form</a>
-            <a class="btn btn-outline" href="/hotels.html">All stays</a>
+            <a class="btn btn-outline" href="/contact">Contact form</a>
+            <a class="btn btn-outline" href="/hotels">All stays</a>
           </div>
         </div>
       `;
@@ -285,7 +285,7 @@
       const root = document.getElementById("hotel-detail");
       const id = qs("id");
       if (!id) {
-        root.innerHTML = `<div class="body"><h1>Hotel and ger camp</h1><div class="state error">Missing stay id. <a href="/hotels.html">Browse directory</a></div></div>`;
+        root.innerHTML = `<div class="body"><h1>Hotel and ger camp</h1><div class="state error">Missing stay id. <a href="/hotels">Browse directory</a></div></div>`;
         return;
       }
 
@@ -319,7 +319,7 @@
         return;
       }
 
-      root.innerHTML = `<div class="body"><h1>Hotel and ger camp</h1><div class="state error">Stay not found. <a href="/hotels.html">Back to directory</a></div></div>`;
+      root.innerHTML = `<div class="body"><h1>Hotel and ger camp</h1><div class="state error">Stay not found. <a href="/hotels">Back to directory</a></div></div>`;
     }
 
     loadHotel();

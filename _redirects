@@ -22,8 +22,8 @@
 /api/booking-status  /.netlify/functions/booking-status  200!
 /api/winter-catalog  /.netlify/functions/winter-catalog  200!
 
-# Force one URL form: extensionless -> .html (matches sitemap + canonicals)
-# Using 301 (not 200 rewrite) so Google does not keep duplicate URLs.
+# Extensionless URLs are canonical. Each one rewrites to its HTML file with 200.
+# The matching .html address is a 301 back to the extensionless URL.
 /experiences  /experiences.html  200!
 /destinations  /destinations.html  200!
 /hotels  /hotels.html  200!
@@ -168,3 +168,88 @@
 /winter-tours/khentii-chinggis-khan.html  /winter-tours/khentii-chinggis-khan  301!
 /winter-tours/khuvsgul-winter-adventure.html  /winter-tours/khuvsgul-winter-adventure  301!
 /winter-tours/terelj-winter.html  /winter-tours/terelj-winter  301!
+
+# Duplicate .html URLs permanently redirect to the extensionless page.
+# Query rules are first so an id or slug is not dropped. The extensionless rule is a 200 rewrite.
+/hotel-detail.html id=:id  /hotel-detail?id=:id  301!
+/guide-detail.html id=:id  /guide-detail?id=:id  301!
+/driver-detail.html id=:id  /driver-detail?id=:id  301!
+/brand-store/index.html  /brand-store  301!
+/experiences.html  /experiences  301!
+/destinations.html  /destinations  301!
+/hotels.html  /hotels  301!
+/guides.html  /guides  301!
+/car-rental.html  /car-rental  301!
+/travel-hub.html  /travel-hub  301!
+/tours.html  /tours  301!
+/travel-guide.html  /travel-guide  301!
+/videos.html  /videos  301!
+/gallery.html  /gallery  301!
+/contact.html  /contact  301!
+/register-service.html  /register-service  301!
+/booking.html  /booking  301!
+/about.html  /about  301!
+/tours-dates.html  /tours-dates  301!
+/winter-tours/index.html  /winter-tours  301!
+/visa-requirements.html  /visa-requirements  301!
+/nomadic-experience.html  /nomadic-experience  301!
+/vip-helicopter-expedition.html  /vip-helicopter-expedition  301!
+/modern-ulaanbaatar.html  /modern-ulaanbaatar  301!
+/html-sitemap.html  /html-sitemap  301!
+/tours/altai-tavan-bogd-tour.html  /tours/altai-tavan-bogd-tour  301!
+/tours/central-mongolia-tour.html  /tours/central-mongolia-tour  301!
+/tours/gobi-altai-combo-tour.html  /tours/gobi-altai-combo-tour  301!
+/tours/gobi-desert-tour.html  /tours/gobi-desert-tour  301!
+/tours/horse-riding-tour.html  /tours/horse-riding-tour  301!
+/tours/ice-festival-tour.html  /tours/ice-festival-tour  301!
+/tours/khuvsgul-lake-tour.html  /tours/khuvsgul-lake-tour  301!
+/tours/mongolia-grand-tour.html  /tours/mongolia-grand-tour  301!
+/tours/naadam-festival-tour.html  /tours/naadam-festival-tour  301!
+/tours/reindeer-taiga-tour.html  /tours/reindeer-taiga-tour  301!
+/tours/terelj-hustai-tour.html  /tours/terelj-hustai-tour  301!
+/destinations/arkhangai.html  /destinations/arkhangai  301!
+/destinations/bayan-ulgii.html  /destinations/bayan-ulgii  301!
+/destinations/dundgovi.html  /destinations/dundgovi  301!
+/destinations/khentii.html  /destinations/khentii  301!
+/destinations/khuvsgul.html  /destinations/khuvsgul  301!
+/destinations/selenge.html  /destinations/selenge  301!
+/destinations/tuv.html  /destinations/tuv  301!
+/destinations/umnugovi.html  /destinations/umnugovi  301!
+/destinations/uvurkhangai.html  /destinations/uvurkhangai  301!
+/guide/nomadic-culture.html  /guide/nomadic-culture  301!
+/guide/mongolian-food.html  /guide/mongolian-food  301!
+/guide/mongolian-ger-daily-life.html  /guide/mongolian-ger-daily-life  301!
+/guide/religion-traditions.html  /guide/religion-traditions  301!
+/guide/shamanism-spiritual-culture.html  /guide/shamanism-spiritual-culture  301!
+/guide/shows-entertainment-in-mongolia.html  /guide/shows-entertainment-in-mongolia  301!
+/guide/transport-reality.html  /guide/transport-reality  301!
+/guide/weather-seasons.html  /guide/weather-seasons  301!
+/guide/money-currency.html  /guide/money-currency  301!
+/guide/mongolia-wildlife-guide.html  /guide/mongolia-wildlife-guide  301!
+/guide/safety-guide.html  /guide/safety-guide  301!
+/guide/self-drive.html  /guide/self-drive  301!
+/about-ja.html  /about-ja  301!
+/about-ko.html  /about-ko  301!
+/admin.html  /admin  301!
+/agreement-viewer.html  /agreement-viewer  301!
+/brand-store/product.html slug=:slug  /brand-store/product/:slug  301!
+/brand-store/product.html  /brand-store/product  301!
+/disclaimer-ja.html  /disclaimer-ja  301!
+/disclaimer-ko.html  /disclaimer-ko  301!
+/disclaimer.html  /disclaimer  301!
+/driver-detail.html  /driver-detail  301!
+/guide/ulaanbaatar-airport-bus.html  /guide/ulaanbaatar-airport-bus  301!
+/guide-detail.html  /guide-detail  301!
+/hotel-detail.html  /hotel-detail  301!
+/mongolia_destinations_map_section.html  /mongolia_destinations_map_section  301!
+/privacy-policy-ja.html  /privacy-policy-ja  301!
+/privacy-policy-ko.html  /privacy-policy-ko  301!
+/privacy-policy.html  /privacy-policy  301!
+/review.html  /review  301!
+/terms-ja.html  /terms-ja  301!
+/terms-ko.html  /terms-ko  301!
+/terms.html  /terms  301!
+/tours/dinosaur-paleontology-tour.html  /tours/dinosaur-paleontology-tour  301!
+/tours/english-immersion-tour.html  /tours/english-immersion-tour  301!
+/travel-agreement.html  /travel-agreement  301!
+/ulaanbaatar-modern-city-mn.html  /ulaanbaatar-modern-city-mn  301!

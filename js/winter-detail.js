@@ -27,7 +27,7 @@
       var label = key === "1" ? "1 Day" : key + " Days";
       return '<button type="button" class="winter-chip' + (key === chosen ? " is-on" : "") + '" data-len="' + esc(key) + '">' + label + "</button>";
     }).join("");
-    var quote = "/tours-dates.html#winter-" + encodeURIComponent(tour.id);
+    var quote = "/tours-dates#winter-" + encodeURIComponent(tour.id);
     var wa = "https://wa.me/97690283039?text=" + encodeURIComponent("Quote request: " + tour.title + " (" + tour.durationLabel + "). Season November to April.");
     mount.innerHTML =
       '<section class="hero" style="background-image:linear-gradient(rgba(8,24,40,.55),rgba(8,24,40,.72)),url(\'' + esc(tour.image) + '\')">' +
@@ -49,7 +49,7 @@
         "<div><strong>Price</strong>" + esc(tour.priceLabel) + "</div></div>" +
         "<h3>Highlights</h3><ul class=\"list\">" + (tour.highlights || []).map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>" +
         '<a class="btn btn-primary" href="' + quote + '">Ask Quote</a>' +
-        '<a class="btn btn-secondary" href="/winter-mongolia.html">All winter tours</a></aside></div></main>';
+        '<a class="btn btn-secondary" href="/winter-mongolia">All winter tours</a></aside></div></main>';
     mount.querySelectorAll("[data-len]").forEach(function (button) {
       button.onclick = function () {
         chosen = button.getAttribute("data-len");

@@ -1,5 +1,5 @@
 /**
- * Public joinable group departures for /tours-dates and /booking.html.
+ * Public joinable group departures for /tours-dates and /booking.
  * Reads only public fields from /api/departures.
  * Does not create tour itinerary pages from booking rows.
  */
@@ -8,47 +8,47 @@
   var CREATE_API = "/api/create-booking";
 
   var FEATURED_ITINERARY_PAGES = {
-    "gobi-highlights-5d": "/tours/gobi-desert-tour.html",
-    "gobi-classic-7d": "/tours/gobi-desert-tour.html",
-    "deep-gobi-10d": "/tours/gobi-desert-tour.html",
-    "gobi-central-7d": "/tours/gobi-desert-tour.html",
-    "gobi-flight-5d": "/tours/gobi-desert-tour.html",
-    "central-classic-5d": "/tours/central-mongolia-tour.html",
-    "orkhon-valley-5d": "/tours/central-mongolia-tour.html",
-    "kharkhorum-3d": "/tours/central-mongolia-tour.html",
-    "horse-steppe-3d": "/tours/horse-riding-tour.html",
-    "horse-nomad-5d": "/tours/horse-riding-tour.html",
-    "mountain-horse-7d": "/tours/horse-riding-tour.html",
-    "winter-day": "/winter-mongolia.html",
-    "tsaatan-winter-expedition": "/tours/tsaatan-winter-expedition.html",
-    "gobi-camel-festival": "/tours/gobi-camel-festival.html",
-    "terelj-dog-sledding": "/tours/terelj-dog-sledding.html",
-    "khuvsgul-ice-festival": "/tours/khuvsgul-ice-festival.html",
-    "eagle-hunter-winter": "/tours/eagle-hunter-winter.html",
-    "winter-horse-riding": "/tours/winter-horse-riding.html",
-    "winter-nomadic-family": "/tours/winter-nomadic-family.html",
-    "winter-snow-trekking": "/tours/winter-snow-trekking.html",
-    "winter-ger-stay": "/tours/winter-ger-stay.html",
-    "ulaanbaatar-winter-city": "/tours/ulaanbaatar-winter-city.html",
-    "gobi-winter-expedition": "/tours/gobi-winter-expedition.html",
-    "khentii-chinggis-3d": "/tours/khentii-chinggis-3d.html",
-    "english-immersion-7d": "/tours/english-immersion-tour.html",
-    "khuvsgul-lake-5d": "/tours/khuvsgul-lake-tour.html",
-    "khuvsgul-north-7d": "/tours/khuvsgul-lake-tour.html",
-    "khuvsgul-flight-5d": "/tours/khuvsgul-lake-tour.html",
-    "taiga-reindeer-7d": "/tours/reindeer-taiga-tour.html",
-    "altai-tavan-bogd-7d": "/tours/altai-tavan-bogd-tour.html",
-    "western-ultimates-9d": "/tours/altai-tavan-bogd-tour.html",
-    "helicopter-expedition-1d": "/vip-helicopter-expedition.html",
-    "gobi-khuvsgul-loop-14d": "/tours/mongolia-grand-tour.html",
-    "gobi-khuvsgul-comfort-14d": "/tours/mongolia-grand-tour.html",
-    "central-gobi-classic-10d": "/tours/gobi-desert-tour.html",
-    "terelj-horse-nature-2d": "/tours/terelj-hustai-tour.html",
-    "hustai-nomad-elsen-4d": "/tours/terelj-hustai-tour.html",
-    "naadam-terelj-3d": "/tours/naadam-festival-tour.html",
-    "naadam-gobi-7d": "/tours/naadam-festival-tour.html",
-    "naadam-khuvsgul-8d": "/tours/naadam-festival-tour.html",
-    "gobi-khuvsgul-flight-10d": "/tours/mongolia-grand-tour.html"
+    "gobi-highlights-5d": "/tours/gobi-desert-tour",
+    "gobi-classic-7d": "/tours/gobi-desert-tour",
+    "deep-gobi-10d": "/tours/gobi-desert-tour",
+    "gobi-central-7d": "/tours/gobi-desert-tour",
+    "gobi-flight-5d": "/tours/gobi-desert-tour",
+    "central-classic-5d": "/tours/central-mongolia-tour",
+    "orkhon-valley-5d": "/tours/central-mongolia-tour",
+    "kharkhorum-3d": "/tours/central-mongolia-tour",
+    "horse-steppe-3d": "/tours/horse-riding-tour",
+    "horse-nomad-5d": "/tours/horse-riding-tour",
+    "mountain-horse-7d": "/tours/horse-riding-tour",
+    "winter-day": "/winter-mongolia",
+    "tsaatan-winter-expedition": "/tours/tsaatan-winter-expedition",
+    "gobi-camel-festival": "/tours/gobi-camel-festival",
+    "terelj-dog-sledding": "/tours/terelj-dog-sledding",
+    "khuvsgul-ice-festival": "/tours/khuvsgul-ice-festival",
+    "eagle-hunter-winter": "/tours/eagle-hunter-winter",
+    "winter-horse-riding": "/tours/winter-horse-riding",
+    "winter-nomadic-family": "/tours/winter-nomadic-family",
+    "winter-snow-trekking": "/tours/winter-snow-trekking",
+    "winter-ger-stay": "/tours/winter-ger-stay",
+    "ulaanbaatar-winter-city": "/tours/ulaanbaatar-winter-city",
+    "gobi-winter-expedition": "/tours/gobi-winter-expedition",
+    "khentii-chinggis-3d": "/tours/khentii-chinggis-3d",
+    "english-immersion-7d": "/tours/english-immersion-tour",
+    "khuvsgul-lake-5d": "/tours/khuvsgul-lake-tour",
+    "khuvsgul-north-7d": "/tours/khuvsgul-lake-tour",
+    "khuvsgul-flight-5d": "/tours/khuvsgul-lake-tour",
+    "taiga-reindeer-7d": "/tours/reindeer-taiga-tour",
+    "altai-tavan-bogd-7d": "/tours/altai-tavan-bogd-tour",
+    "western-ultimates-9d": "/tours/altai-tavan-bogd-tour",
+    "helicopter-expedition-1d": "/vip-helicopter-expedition",
+    "gobi-khuvsgul-loop-14d": "/tours/mongolia-grand-tour",
+    "gobi-khuvsgul-comfort-14d": "/tours/mongolia-grand-tour",
+    "central-gobi-classic-10d": "/tours/gobi-desert-tour",
+    "terelj-horse-nature-2d": "/tours/terelj-hustai-tour",
+    "hustai-nomad-elsen-4d": "/tours/terelj-hustai-tour",
+    "naadam-terelj-3d": "/tours/naadam-festival-tour",
+    "naadam-gobi-7d": "/tours/naadam-festival-tour",
+    "naadam-khuvsgul-8d": "/tours/naadam-festival-tour",
+    "gobi-khuvsgul-flight-10d": "/tours/mongolia-grand-tour"
   };
 
   var NAME_TO_TOUR_ID = {
@@ -120,8 +120,8 @@
     if (!catalogId && NAME_TO_TOUR_ID[name]) catalogId = NAME_TO_TOUR_ID[name];
     var page = FEATURED_ITINERARY_PAGES[catalogId] || "";
     var href = page || (catalogId
-      ? "/tours-dates.html#tour-" + encodeURIComponent(catalogId)
-      : "/tours-dates.html#calendar-list");
+      ? "/tours-dates#tour-" + encodeURIComponent(catalogId)
+      : "/tours-dates#calendar-list");
     return { catalogId: catalogId, page: page, href: href };
   }
 
@@ -224,7 +224,7 @@
           window.openJoinDeparture(dep);
           return;
         }
-        window.location.href = "/booking.html?departure=" + encodeURIComponent(dep.departure_id);
+        window.location.href = "/booking?departure=" + encodeURIComponent(dep.departure_id);
       });
     });
   }

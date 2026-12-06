@@ -65,7 +65,7 @@
 
 .about-page .about-hero h1 {
   margin: 10px 0 16px;
-  max-width: 12em;
+  max-width: 16em;
   color: #fff;
   font-family: Georgia, "Iowan Old Style", Palatino, serif;
   font-size: clamp(36px, 5.4vw, 64px);
@@ -141,7 +141,7 @@
 
 .about-page p.about-message {
   margin: 28px 0 8px;
-  max-width: 16em;
+  max-width: 22em;
   color: #0d3b66;
   font-family: Georgia, "Iowan Old Style", Palatino, serif;
   font-size: clamp(26px, 3vw, 34px);

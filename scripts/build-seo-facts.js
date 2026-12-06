@@ -10,13 +10,13 @@ const root = path.join(__dirname, "..");
 const origin = "https://bookingmongolia.com";
 
 const pageById = {
-  "gobi-classic-7d": "/tours/gobi-desert-tour.html",
-  "english-immersion-7d": "/tours/english-immersion-tour.html",
-  "khuvsgul-lake-5d": "/tours/khuvsgul-lake-tour.html",
-  "altai-tavan-bogd-7d": "/tours/altai-tavan-bogd-tour.html",
-  "central-classic-5d": "/tours/central-mongolia-tour.html",
-  "taiga-reindeer-7d": "/tours/reindeer-taiga-tour.html",
-  "helicopter-expedition-1d": "/vip-helicopter-expedition.html"
+  "gobi-classic-7d": "/tours/gobi-desert-tour",
+  "english-immersion-7d": "/tours/english-immersion-tour",
+  "khuvsgul-lake-5d": "/tours/khuvsgul-lake-tour",
+  "altai-tavan-bogd-7d": "/tours/altai-tavan-bogd-tour",
+  "central-classic-5d": "/tours/central-mongolia-tour",
+  "taiga-reindeer-7d": "/tours/reindeer-taiga-tour",
+  "helicopter-expedition-1d": "/vip-helicopter-expedition"
 };
 
 function read(rel) {
@@ -48,7 +48,7 @@ function catalogTours(html) {
 }
 
 function tourUrl(tour) {
-  const pathName = pageById[tour.id] || "/tours-dates.html#tour-" + tour.id;
+  const pathName = pageById[tour.id] || "/tours-dates#tour-" + tour.id;
   return origin + pathName;
 }
 

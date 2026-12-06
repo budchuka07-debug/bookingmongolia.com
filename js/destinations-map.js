@@ -5,8 +5,8 @@
         fromUB: "Flight or long-distance bus",
         season: "June – September",
         type: "Nature, culture, adventure",
-        page: "destinations/khuvsgul.html",
-        tour: "tours/reindeer-taiga-tour.html",
+        page: "/destinations/khuvsgul",
+        tour: "/tours/reindeer-taiga-tour",
         attractions: ["Khuvsgul Lake", "Taiga & Reindeer Area", "Khatgal", "Darkhad Valley"]
       },
       bayanulgii: {
@@ -16,8 +16,8 @@
         fromUB: "Domestic flight recommended",
         season: "June – September",
         type: "Adventure, culture, trekking",
-        page: "destinations/bayan-ulgii.html",
-        tour: "tours/altai-tavan-bogd-tour.html",
+        page: "/destinations/bayan-ulgii",
+        tour: "/tours/altai-tavan-bogd-tour",
         attractions: ["Altai Tavan Bogd", "Potanin Glacier", "Eagle Hunter Villages", "Tolbo Lake"]
       },
       umnugovi: {
@@ -27,8 +27,8 @@
         fromUB: "Flight, bus or 4×4 tour",
         season: "May – October",
         type: "Desert adventure",
-        page: "destinations/umnugovi.html",
-        tour: "tours/gobi-desert-tour.html",
+        page: "/destinations/umnugovi",
+        tour: "/tours/gobi-desert-tour",
         attractions: ["Khermen Tsav", "Khongor Sand Dunes", "Yol Valley", "Flaming Cliffs"]
       },
       arkhangai: {
@@ -38,8 +38,8 @@
         fromUB: "Bus or private vehicle",
         season: "June – September",
         type: "Scenic and cultural travel",
-        page: "destinations/arkhangai.html",
-        tour: "tours/central-mongolia-tour.html",
+        page: "/destinations/arkhangai",
+        tour: "/tours/central-mongolia-tour",
         attractions: ["Khorgo Volcano", "Taikhar Rock", "Tsenkher Hot Spring", "Terkhiin Tsagaan Lake"]
       },
       tuv: {
@@ -49,8 +49,8 @@
         fromUB: "Bus, car or day tour",
         season: "Year-round",
         type: "Short trips and day tours",
-        page: "destinations/tuv.html",
-        tour: "tours/terelj-hustai-tour.html",
+        page: "/destinations/tuv",
+        tour: "/tours/terelj-hustai-tour",
         attractions: ["Khustain Nuruu", "Terelj National Park", "Turtle Rock", "Chinggis Khan Statue"]
       },
       khentii: {
@@ -60,8 +60,8 @@
         fromUB: "Road trip or private vehicle",
         season: "June – September",
         type: "History and nature",
-        page: "destinations/khentii.html",
-        tour: "destinations/khentii.html",
+        page: "/destinations/khentii",
+        tour: "/destinations/khentii",
         attractions: ["Baldan Bereeven Monastery", "Binder Steppe", "Deluun Boldog Area", "Sacred Mountain Routes"]
       },
       selenge: {
@@ -71,8 +71,8 @@
         fromUB: "Road trip (5–6 hours)",
         season: "May – October",
         type: "Cultural travel",
-        page: "destinations/selenge.html",
-        tour: "destinations/selenge.html",
+        page: "/destinations/selenge",
+        tour: "/destinations/selenge",
         attractions: ["Amarbayasgalant Monastery", "Selenge Valley", "Forest-Steppe Landscapes", "Northern Heritage Routes"]
       }
     };

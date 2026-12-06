@@ -23,7 +23,7 @@
   }
 
   function datesHref(id) {
-    return "/tours-dates.html#winter-" + id;
+    return "/tours-dates#winter-" + id;
   }
 
   function card(tour) {
@@ -56,7 +56,7 @@
     tours.forEach(function (tour) {
       if (tour.id === item.relatedTourId) related = tour;
     });
-    var href = related ? related.page : "/winter-mongolia.html#winter-calendar";
+    var href = related ? related.page : "/winter-mongolia#winter-calendar";
     return (
       '<article class="winter-card">' +
         '<img src="' + esc(item.image) + '" alt="' + esc(item.alt || item.title) + '" loading="lazy" width="640" height="400">' +

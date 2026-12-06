@@ -482,7 +482,7 @@ test("existing itinerary pages were not removed or replaced by sheet rows", () =
   assert.ok(front.includes("View Itinerary"));
   assert.ok(front.includes("already joined"));
   assert.ok(front.includes("FEATURED_ITINERARY_PAGES"));
-  assert.ok(front.includes("/tours/gobi-desert-tour.html"));
+  assert.ok(front.includes("/tours/gobi-desert-tour"));
   assert.ok(front.includes("Does not create tour itinerary pages from booking rows"));
   const sheet = fs.readFileSync(path.join(root, "netlify/functions/lib/tours-sheet.js"), "utf8");
   assert.ok(sheet.includes('website_published: ""'));

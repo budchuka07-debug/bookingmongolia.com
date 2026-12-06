@@ -31,7 +31,7 @@
     if (featured.length < 3) return;
     box.innerHTML = featured.map(function (item) {
       return (
-        '<a href="winter-mongolia.html#' + esc(item.id) + '" class="tour-link">' +
+        '<a href="/winter-mongolia#' + esc(item.id) + '" class="tour-link">' +
           '<article class="card tour-card">' +
             '<img src="' + esc(item.image) + '" alt="' + esc(item.alt || item.title) + '" loading="lazy">' +
             '<div class="card-body">' +
