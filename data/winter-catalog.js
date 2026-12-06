@@ -25,7 +25,7 @@
     }
     item.priceLabel = item.priceLabel || "Request a Quote";
     item.published = item.published !== false;
-    item.page = "/tours/" + item.id + ".html";
+    item.page = "/tours/" + item.id;
     return item;
   }
 
