@@ -121,7 +121,7 @@
       wa.rel = "noopener";
       article.appendChild(wa);
       var contact = el("a", "bm-service-contact", labels.contact);
-      contact.href = "/contact.html";
+      contact.href = "/contact";
       article.appendChild(contact);
       row.appendChild(article);
     });

@@ -40,7 +40,7 @@
     link.textContent = global.BM_I18N && global.BM_I18N.t
       ? global.BM_I18N.t("nav_brand_store", "Brand Store")
       : "Brand Store";
-    var gallery = nav.querySelector('a[href="/gallery.html"]');
+    var gallery = nav.querySelector('a[href="/gallery.html"], a[href="/gallery"]');
     if (gallery && gallery.nextSibling) nav.insertBefore(link, gallery.nextSibling);
     else if (gallery) gallery.insertAdjacentElement("afterend", link);
     else nav.appendChild(link);
