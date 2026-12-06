@@ -1258,7 +1258,7 @@
           <button type="button" class="tour-btn" data-region="east" onclick="setRegion('east')">Eastern Mongolia</button>
           <button type="button" class="tour-btn" data-region="winter" onclick="setRegion('winter')">Winter Mongolia</button>
         </div>
-        <p class="small-note" style="margin:0 0 14px">Regions: <a href="/tours/central-mongolia-tour.html">Central Mongolia</a> · <a href="/tours/gobi-desert-tour.html">Gobi Desert</a> · <a href="/tours/khuvsgul-lake-tour.html">Northern Mongolia</a> · <a href="/tours/altai-tavan-bogd-tour.html">Western Mongolia</a> · <a href="/winter-mongolia.html">Winter Mongolia</a></p>
+        <p class="small-note" style="margin:0 0 14px">Regions: <a href="/tours/central-mongolia-tour.html">Central Mongolia</a> · <a href="/tours/gobi-desert-tour.html">Gobi Desert</a> · <a href="/tours/khuvsgul-lake-tour.html">Northern Mongolia</a> · <a href="/tours/altai-tavan-bogd-tour.html">Western Mongolia</a> · <a href="/winter-mongolia">Winter Mongolia</a></p>
         <div id="seasonFilters" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px">
           <button type="button" class="tour-btn primary" data-season="all" onclick="setSeason('all')">All seasons</button>
           <button type="button" class="tour-btn" data-season="winter" onclick="setSeason('winter')">Winter (November – April)</button>
@@ -2017,7 +2017,7 @@
       const events = (window.BM_WINTER && Array.isArray(window.BM_WINTER.events)) ? window.BM_WINTER.events : [];
       const eventHtml = events.map(function (ev) {
         const related = (window.BM_WINTER.tours || []).find(function (tour) { return tour.id === ev.relatedTourId; });
-        const href = related && related.page ? related.page : '/winter-mongolia.html';
+        const href = related && related.page ? related.page : '/winter-mongolia';
         const bookingTour = {
           id: ev.relatedTourId,
           name: String(ev.title || '').replace(/'/g, ''),
