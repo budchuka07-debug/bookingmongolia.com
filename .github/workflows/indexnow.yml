@@ -1,0 +1,54 @@
+# Submits new, updated, and deleted public canonical URLs to IndexNow.
+# HTTP 200 and 202 mean the submission was accepted, not that the URLs were indexed.
+
+name: IndexNow
+
+"on":
+  push:
+    branches:
+      - main
+    paths:
+      - "*.html"
+      - "**/*.html"
+      - "scripts/indexnow.js"
+      - ".github/workflows/indexnow.yml"
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Changed pages in the latest commit, or every public canonical URL"
+        required: true
+        default: changed
+        type: choice
+        options:
+          - changed
+          - all-public
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    name: Submit canonical URLs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check the submission script
+        run: node --check scripts/indexnow.js
+
+      - name: Submit to IndexNow
+        env:
+          INDEXNOW_EVENT: ${{ github.event_name }}
+          INDEXNOW_BEFORE: ${{ github.event.before }}
+          INDEXNOW_SHA: ${{ github.sha }}
+          INDEXNOW_SCOPE: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.scope || 'changed' }}
+        run: node scripts/indexnow.js
