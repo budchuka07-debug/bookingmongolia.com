@@ -521,11 +521,12 @@ test("syntax: node --check on backend and frontend JS", () => {
 test("inline scripts in tours-dates and booking parse", () => {
   ["tours-dates.html", "booking.html"].forEach((rel) => {
     const html = fs.readFileSync(path.join(root, rel), "utf8");
-    const scripts = [...html.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)];
+    const scripts = [...html.matchAll(/<script(?![^>]*src=)([^>]*)>([\s\S]*?)<\/script>/gi)];
     assert.ok(scripts.length > 0, rel + " has inline scripts");
     scripts.forEach((match, i) => {
       try {
-        new vm.Script(match[1], { filename: rel + "#script" + i });
+        if (/type\s*=\s*["']application\/ld\+json["']/i.test(match[1])) JSON.parse(match[2]);
+        else new vm.Script(match[2], { filename: rel + "#script" + i });
       } catch (err) {
         throw new Error(rel + " script " + i + ": " + err.message);
       }

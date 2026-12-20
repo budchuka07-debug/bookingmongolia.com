@@ -7,6 +7,12 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+# Byte-identical copies of the PDFs linked from the site point search engines at the linked copy.
+/guide/mongolia_safety_guide_download.pdf
+  Link: <https://bookingmongolia.com/files/mongolia-travel-safety-guide.pdf>; rel="canonical"
+/public/documents/BookingMongolia-General-Travel-Agreement.pdf
+  Link: <https://bookingmongolia.com/documents/BookingMongolia-General-Travel-Agreement.pdf>; rel="canonical"
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

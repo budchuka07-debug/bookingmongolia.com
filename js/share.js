@@ -181,7 +181,7 @@
     btn.innerHTML = '<span class="bm-share-icon" aria-hidden="true">↗</span> Share';
 
     var host =
-      document.querySelector(options.hostSelector || "") ||
+      (options.hostSelector ? document.querySelector(options.hostSelector) : null) ||
       document.querySelector(".hero .cta-row") ||
       document.querySelector(".hero-content") ||
       document.querySelector(".hero") ||
@@ -197,8 +197,7 @@
       wrap.style.cssText = "display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 0";
       wrap.appendChild(btn);
       var h1 = host.querySelector("h1");
-      if (h1 && h1.nextSibling) host.insertBefore(wrap, h1.nextSibling);
-      else host.appendChild(wrap);
+      h1.parentNode.insertBefore(wrap, h1.nextSibling);
     } else {
       host.appendChild(btn);
     }
