@@ -848,7 +848,7 @@ async function loadCars() {
     const profileUrl = `/driver-detail?id=${encodeURIComponent(item.id)}`;
     const anchorId = carAnchorIds[index];
     // Share exact vehicle deep link on the homepage, e.g. https://bookingmongolia.com/#car-hiace-01
-    const shareUrl = `${window.location.origin}/car-rental#${anchorId}%60;
+    const shareUrl = `${window.location.origin}/car-rental#${anchorId}`;
     const stats = reviewStats[String(item.id)] || { count: 0, avg: null };
     const phoneDigits = phone ? phone.replace(/[^0-9+]/g, '') : '';
     const phoneHref = phoneDigits
@@ -1109,7 +1109,7 @@ async function loadCars() {
     const liked = !!communityState.userLiked[item.id];
     const comments = communityState.comments[item.id] || [];
 
-    const shareUrl = `${window.location.origin}/travel-hub#community-post-${postId}%60;
+    const shareUrl = `${window.location.origin}/travel-hub#community-post-${postId}`;
     const shareTitle = item.title || (item.type === 'sharing' ? 'Looking for travel partners' : 'Traveler story');
 
     return `
