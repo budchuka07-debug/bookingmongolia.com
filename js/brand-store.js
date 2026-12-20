@@ -483,6 +483,16 @@
       '<p id="store-inquiry-note" class="full" role="status"></p></form></div></div>';
   }
 
+  // The product markup brings its own <h1>, so the static page heading becomes a kicker.
+  function demoteShellHeading(root) {
+    var shell = root.parentElement && root.parentElement.querySelector(":scope > h1");
+    if (!shell) return;
+    var kicker = document.createElement("p");
+    kicker.className = "store-kicker";
+    kicker.textContent = shell.textContent;
+    shell.replaceWith(kicker);
+  }
+
   async function renderProduct() {
     var root = document.getElementById("store-product");
     if (!root) return;
@@ -500,12 +510,14 @@
     if (!product) {
       setRobots("noindex");
       root.innerHTML = '<div class="store-empty"><h1>' + esc(t("no_product")) + '</h1><p>' + esc(t("empty_products")) + '</p><a class="store-btn dark" href="/brand-store">' + esc(t("hero_cta")) + '</a></div>';
+      demoteShellHeading(root);
       return;
     }
     activeManifest = await loadGerManifest();
     if (isGerProduct(product)) {
       applyGerSeo(product, activeManifest);
       root.innerHTML = renderGerProduct(product);
+      demoteShellHeading(root);
     } else {
       setRobots("noindex");
       document.title = product.name + " | Mongolia Brand Store";
@@ -530,6 +542,7 @@
         '<a class="store-btn" href="#store-inquiry">' + esc(t("inquire")) + '</a></div>' +
         '<p class="store-note">' + esc(t("not_order")) + '</p>' +
         '<form id="store-inquiry" class="store-form" style="margin-top:18px" novalidate><label class="full">Name<input name="name" required></label><label class="full">Email<input name="email" type="email" required></label><label class="full">Message<textarea name="message" rows="4" required></textarea></label><button class="store-btn dark full" id="store-inquiry-submit" type="submit">' + esc(t("inquire")) + '</button><p id="store-inquiry-note" class="full" role="status"></p></form></div></div>';
+      demoteShellHeading(root);
       var add = document.getElementById("store-add");
       if (add) add.addEventListener("click", function () { saveLocal(product); });
     }

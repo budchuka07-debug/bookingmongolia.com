@@ -181,7 +181,7 @@
     btn.innerHTML = '<span class="bm-share-icon" aria-hidden="true">↗</span> Share';
 
     var host =
-      document.querySelector(options.hostSelector || "") ||
+      (options.hostSelector ? document.querySelector(options.hostSelector) : null) ||
       document.querySelector(".hero .cta-row") ||
       document.querySelector(".hero-content") ||
       document.querySelector(".hero") ||
