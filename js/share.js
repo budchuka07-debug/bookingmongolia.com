@@ -197,8 +197,7 @@
       wrap.style.cssText = "display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 0";
       wrap.appendChild(btn);
       var h1 = host.querySelector("h1");
-      if (h1 && h1.nextSibling) host.insertBefore(wrap, h1.nextSibling);
-      else host.appendChild(wrap);
+      h1.parentNode.insertBefore(wrap, h1.nextSibling);
     } else {
       host.appendChild(btn);
     }
