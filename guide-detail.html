@@ -47,6 +47,7 @@
 <script src="/js/hero-services.js" defer></script>
 <script src="/js/share.js"></script>
 <script src="/js/guest-reviews.js"></script>
+<script src="/js/listing-seo.js"></script>
 <script src="/js/nav-anchors.js" defer></script>
   <meta property="og:url" content="https://bookingmongolia.com/guide-detail" />
   <link rel="alternate" hreflang="en" href="https://bookingmongolia.com/guide-detail" />
@@ -86,6 +87,34 @@
         .replace(/"/g, "&quot;");
     }
 
+    function seoList(value) {
+      return String(value || "").split(/[*,;\n]+/).map((s) => s.trim()).filter(Boolean).join(", ");
+    }
+
+    function applyGuideSeo(data, title, cover) {
+      if (!window.BMListingSEO) return;
+      if (data.id == null) {
+        BMListingSEO.noindex();
+        return;
+      }
+      const type = String(data.guide_type || "").trim() || "Local guide";
+      const withType = `${title} – ${type} | Booking Mongolia`;
+      const languages = seoList(data.languages);
+      const regions = seoList(data.special_regions);
+      BMListingSEO.apply({
+        path: "/guide-detail",
+        id: data.id,
+        title: withType.length <= 65 ? withType : `${title} | Booking Mongolia`,
+        description: BMListingSEO.joinSentences([
+          `${type} in Mongolia`,
+          languages ? `Languages: ${languages}` : "",
+          regions ? `Regions: ${regions}` : "",
+          data.bio || "Profile and guest reviews on Booking Mongolia"
+        ], 160),
+        image: data.profile_image_url ? cover : ""
+      });
+    }
+
     function renderGuide(data, reviews) {
       const root = document.getElementById("guide-detail");
       const cover = data.profile_image_url || fallbackImage;
@@ -101,6 +130,7 @@
       const reviewCount = (reviews || []).length;
 
       document.title = `${title} | Booking Mongolia`;
+      applyGuideSeo(data, title, cover);
 
       try {
         const clean = new URL(window.location.href);
@@ -220,6 +250,7 @@
       const root = document.getElementById("guide-detail");
       const id = qs("id");
       if (!id) {
+        window.BMListingSEO?.noindex();
         root.innerHTML = `<div class="body"><h1>Local guide profile</h1><div class="state error">Missing guide id. <a href="/guides">Browse guides</a></div></div>`;
         return;
       }
@@ -249,6 +280,7 @@
         console.error(e);
       }
 
+      window.BMListingSEO?.noindex();
       root.innerHTML = `<div class="body"><h1>Local guide profile</h1><div class="state error">Guide not found. <a href="/guides">Back to guides</a></div></div>`;
     }
 

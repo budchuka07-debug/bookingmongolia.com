@@ -51,6 +51,7 @@
 <script src="/js/hero-services.js" defer></script>
 <script src="/js/guest-reviews.js"></script>
 <script src="/js/hotel-inquiry.js"></script>
+<script src="/js/listing-seo.js"></script>
 <script src="/js/nav-anchors.js" defer></script>
   <meta property="og:url" content="https://bookingmongolia.com/hotel-detail" />
   <link rel="alternate" hreflang="en" href="https://bookingmongolia.com/hotel-detail" />
@@ -115,6 +116,28 @@
       return "";
     }
 
+    function applyHotelSeo(data, cover, isMock) {
+      if (!window.BMListingSEO) return;
+      if (isMock || data.id == null) {
+        BMListingSEO.noindex();
+        return;
+      }
+      const name = String(data.name || "").trim() || "Stay";
+      const type = String(data.property_type || "").trim();
+      const place = [data.soum, data.aimag].filter(Boolean).join(", ") || data.location || data.destination || "";
+      const withType = type ? `${name} – ${type} | Booking Mongolia` : `${name} | Booking Mongolia`;
+      BMListingSEO.apply({
+        path: "/hotel-detail",
+        id: data.id,
+        title: withType.length <= 65 ? withType : `${name} | Booking Mongolia`,
+        description: BMListingSEO.joinSentences([
+          `${type || "Accommodation"}${place ? ` in ${place}` : ""}, Mongolia`,
+          data.description || "Ask Booking Mongolia about rooms and prices"
+        ], 160),
+        image: cover
+      });
+    }
+
     function renderHotel(raw) {
       const data = window.BMAccommodation?.normalizeProperty
         ? window.BMAccommodation.normalizeProperty(raw)
@@ -135,6 +158,7 @@
       const showPrice = window.BMHotelInquiry?.isPriceConfirmed(data) && data.price;
 
       document.title = `${data.name || "Stay"} | Booking Mongolia`;
+      applyHotelSeo(data, cover, isMock);
 
       root.innerHTML = `
         <img class="cover" src="${escapeHtml(cover)}" alt="${escapeHtml(data.name || "Stay")}" onerror="this.onerror=null;this.src='${fallbackImage}'">
@@ -285,6 +309,7 @@
       const root = document.getElementById("hotel-detail");
       const id = qs("id");
       if (!id) {
+        window.BMListingSEO?.noindex();
         root.innerHTML = `<div class="body"><h1>Hotel and ger camp</h1><div class="state error">Missing stay id. <a href="/hotels">Browse directory</a></div></div>`;
         return;
       }
@@ -319,6 +344,7 @@
         return;
       }
 
+      window.BMListingSEO?.noindex();
       root.innerHTML = `<div class="body"><h1>Hotel and ger camp</h1><div class="state error">Stay not found. <a href="/hotels">Back to directory</a></div></div>`;
     }
 

@@ -45,4 +45,22 @@ const gobi = fs.readFileSync("tours/gobi-desert-tour.html", "utf8");
 assert.ok(gobi.includes('"price": "1540"'), "Gobi offer is the 7-day total");
 assert.ok(!gobi.includes('role="tablist"'));
 
+global.window = {};
+require("../js/listing-seo.js");
+const listingSeo = global.window.BMListingSEO;
+assert.ok(listingSeo, "listing SEO helper loads");
+assert.ok(listingSeo.clip("a ".repeat(200), 160).length <= 160, "listing descriptions stay within 160 characters");
+assert.strictEqual(listingSeo.joinSentences(["Guesthouse in Harhorin, Mongolia", "", "Ask about rooms"], 160), "Guesthouse in Harhorin, Mongolia. Ask about rooms.");
+
+[
+  ["hotel-detail.html", "/hotel-detail"],
+  ["guide-detail.html", "/guide-detail"],
+  ["driver-detail.html", "/driver-detail"]
+].forEach(function (pair) {
+  const html = fs.readFileSync(pair[0], "utf8");
+  assert.ok(html.includes('<script src="/js/listing-seo.js"></script>'), pair[0] + " loads the listing SEO helper");
+  assert.ok(html.includes('path: "' + pair[1] + '"'), pair[0] + " points the canonical at its own listing URL");
+  assert.ok((html.match(/BMListingSEO\?\.noindex\(\)/g) || []).length >= 2, pair[0] + " keeps missing and unknown listings out of the index");
+});
+
 console.log("seo ai checks passed");
