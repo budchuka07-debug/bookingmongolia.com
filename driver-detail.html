@@ -49,6 +49,7 @@
 <script src="/js/hero-services.js" defer></script>
 <script src="/js/share.js"></script>
 <script src="/js/guest-reviews.js"></script>
+<script src="/js/listing-seo.js"></script>
 <script src="/js/nav-anchors.js" defer></script>
   <meta property="og:url" content="https://bookingmongolia.com/driver-detail" />
   <link rel="alternate" hreflang="en" href="https://bookingmongolia.com/driver-detail" />
@@ -104,6 +105,30 @@
         .replace(/"/g, "&quot;");
     }
 
+    function applyDriverSeo(data, title, cover, hasPhoto) {
+      if (!window.BMListingSEO) return;
+      if (data.id == null) {
+        BMListingSEO.noindex();
+        return;
+      }
+      const vehicle = String(data.vehicle_type || "").trim();
+      const seats = String(data.seats || "").trim();
+      const withType = vehicle && vehicle !== title
+        ? `${title} – ${vehicle} | Booking Mongolia`
+        : `${title} | Booking Mongolia`;
+      BMListingSEO.apply({
+        path: "/driver-detail",
+        id: data.id,
+        title: withType.length <= 65 ? withType : `${title} | Booking Mongolia`,
+        description: BMListingSEO.joinSentences([
+          `${vehicle || "Private vehicle"} with driver in Mongolia`,
+          seats ? (/seat/i.test(seats) ? seats : `${seats} seats`) : "",
+          data.description || "Vehicle profile and guest reviews on Booking Mongolia"
+        ], 160),
+        image: hasPhoto ? cover : ""
+      });
+    }
+
     function renderDriver(data, reviews) {
       const root = document.getElementById("driver-detail");
       const gallery = normalizeGallery(data.gallery_urls, data.main_image_url || data.image_url);
@@ -120,6 +145,7 @@
       const reviewCount = (reviews || []).length;
 
       document.title = `${title} | Booking Mongolia`;
+      applyDriverSeo(data, title, cover, gallery.length > 0);
 
       // Keep a clean shareable profile URL; preserve review hash if present
       try {
@@ -242,6 +268,7 @@
       const root = document.getElementById("driver-detail");
       const id = qs("id");
       if (!id) {
+        window.BMListingSEO?.noindex();
         root.innerHTML = `<div class="body"><h1>Private driver profile</h1><div class="state error">Missing driver id. <a href="/car-rental">Browse drivers</a></div></div>`;
         return;
       }
@@ -271,6 +298,7 @@
         console.error(e);
       }
 
+      window.BMListingSEO?.noindex();
       root.innerHTML = `<div class="body"><h1>Private driver profile</h1><div class="state error">Driver not found. <a href="/car-rental">Back to drivers</a></div></div>`;
     }
 
