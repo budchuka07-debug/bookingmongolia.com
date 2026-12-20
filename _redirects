@@ -15,6 +15,8 @@
 /shows-entertainment-in-mongolia.html  /guide/shows-entertainment-in-mongolia  301!
 /guide/guidenomadic-culture.html  /guide/nomadic-culture  301!
 /tour-calendar.html  /tours-dates  301!
+/tours/ice-festival.html  /tours/ice-festival-tour  301!
+/tours/naadam-festival.html  /tours/naadam-festival-tour  301!
 
 # Tour departure API (Netlify functions, public fields only)
 /api/departures  /.netlify/functions/departures  200!
