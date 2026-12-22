@@ -11,16 +11,18 @@ function read(rel) {
 const notice = read("js/amar-insurance-notice.js");
 [
   "package IV",
-  "50,000,000 MNT ($14,300)",
+  "Package IV insurance valuation is 50,000,000 MNT ($14,300)",
+  "Compensation is paid under the compensation conditions below",
   "45,000,000 MNT",
   "up to 5,000,000 MNT",
   "English insurance certificate before travelers arrive",
-  "IV багц",
-  "50,000,000 төгрөг",
+  "IV багцын даатгалын үнэлгээ 50,000,000 төгрөг",
   "англи хэл дээрх даатгалын гэрчилгээ"
 ].forEach((text) => {
   assert.ok(notice.includes(text), text);
 });
+assert.ok(!notice.includes("Coverage limit: 50,000,000 MNT"));
+assert.ok(!/paid 50/.test(notice));
 
 const bookingPages = [
   "booking.html",
@@ -41,7 +43,9 @@ bookingPages.forEach((page) => {
   assert.ok(html.includes("data-amar-insurance-notice"), page + " notice");
   assert.ok(html.includes("/js/amar-insurance-notice.js"), page + " script");
   assert.ok(html.includes("package IV"), page + " package IV");
+  assert.ok(html.includes("insurance valuation is 50,000,000 MNT"), page + " valuation");
   assert.ok(html.includes("English insurance certificate"), page + " certificate");
+  assert.ok(!html.includes("Coverage limit: 50,000,000 MNT"), page + " old coverage-limit line");
 });
 
 const winter = [
@@ -61,6 +65,8 @@ assert.ok(!read("vip-helicopter-expedition.html").includes("Travel insurance and
 assert.ok(!read("tours-dates.html").includes("'Travel insurance'"));
 assert.ok(!read("tours-dates.html").includes("'Insurance'"));
 assert.ok(read("travel-agreement.html").includes("package IV"));
+assert.ok(read("travel-agreement.html").includes("insurance valuation is 50,000,000 MNT"));
+assert.ok(read("scripts/generate-agreement-pdf.js").includes("insurance valuation: 50,000,000 MNT"));
 assert.ok(!read("travel-agreement.html").includes("Guest is responsible for valid passport/visa and travel insurance."));
 assert.ok(read("scripts/generate-agreement-pdf.js").includes("package IV"));
 

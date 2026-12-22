@@ -46,6 +46,8 @@ const lines = [
   "6. Guest Responsibilities",
   "Guest is responsible for passport/visa validity.",
   "Every traveler is insured equally on Amar Insurance package IV.",
+  "Package IV insurance valuation: 50,000,000 MNT ($14,300).",
+  "Compensation is paid under Amar Insurance compensation conditions.",
   "When the trip is confirmed, an English insurance certificate is issued",
   "before travelers arrive.",
   "",
