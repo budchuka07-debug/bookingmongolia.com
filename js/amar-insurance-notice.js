@@ -1,8 +1,9 @@
 (function (global) {
   var NOTICE = {
     en: {
-      title: "Amar Insurance domestic travel insurance",
+      title: "Booking Mongolia travel insurance",
       lead: "Every traveler on a Booking Mongolia trip is insured equally on Amar Insurance domestic travel insurance package IV.",
+      service: "If an unexpected accident happens, the traveler has insurance.",
       contract: "Amar Insurance describes domestic travel insurance as a service intended to compensate financial loss arising from sudden accident, illness, and other risks that may occur while traveling in the territory of Mongolia.",
       valuation: "Package IV insurance valuation is 50,000,000 MNT ($14,300). Amar Insurance lists this amount as the package IV valuation. Compensation is paid under the compensation conditions below.",
       conditionsTitle: "Compensation conditions and cover",
@@ -17,8 +18,9 @@
       promise: "When the trip is confirmed, Booking Mongolia issues an English insurance certificate before travelers arrive."
     },
     mn: {
-      title: "Амар даатгалын дотоод аяллын даатгал",
+      title: "Booking Mongolia аяллын даатгал",
       lead: "Booking Mongolia-ийн аяллын аялагч бүрийг Амар даатгалын дотоод аяллын даатгалын IV багцаар адилхан даатгана.",
+      service: "Гэнэтийн осол гарвал аялагч даатгалтай байна.",
       contract: "Амар даатгал дотоод аяллын даатгалыг Монгол Улсын нутаг дэвсгэрт аялан явах хугацаанд тохиолдож болох гэнэтийн осол, өвчлөл болон бусад эрсдэлээс үүдэх санхүүгийн хохирлыг нөхөн төлөх зорилготой үйлчилгээ гэж тодорхойлсон.",
       valuation: "IV багцын даатгалын үнэлгээ 50,000,000 төгрөг ($14,300). Амар даатгал энэ дүнг IV багцын үнэлгээ гэж заасан. Нөхөн төлбөрийг доорх нөхөн төлбөрийн нөхцөлийн дагуу олгоно.",
       conditionsTitle: "Нөхөн төлбөрийн нөхцөл ба хамгаалалт",
@@ -48,12 +50,14 @@
     el.setAttribute("lang", lang);
     el.innerHTML =
       "<h2>" + copy.title + "</h2>" +
+      "<p>" + copy.service + "</p>" +
       "<p>" + copy.lead + "</p>" +
       "<p>" + copy.contract + "</p>" +
       "<p>" + copy.valuation + "</p>" +
       "<h3>" + copy.conditionsTitle + "</h3>" +
       "<ul>" + copy.items.map(function (item) { return "<li>" + item + "</li>"; }).join("") + "</ul>" +
-      "<p>" + copy.promise + "</p>";
+      "<p>" + copy.promise + "</p>" +
+      "<p><a href=\"/travel-insurance\">Travel insurance service</a></p>";
   }
 
   function ensureStyle() {
