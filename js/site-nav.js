@@ -60,9 +60,38 @@
     else nav.appendChild(link);
   }
 
+  function ensureTravelProtectionLink() {
+    var nav = document.getElementById("siteNav");
+    if (!nav || nav.querySelector('a[href="/travel-insurance"]')) return;
+    var link = document.createElement("a");
+    link.href = "/travel-insurance";
+    link.setAttribute("data-i18n", "nav_travel_protection");
+    link.textContent = global.BM_I18N && global.BM_I18N.t
+      ? global.BM_I18N.t("nav_travel_protection", "Travel Protection")
+      : "Travel Protection";
+    var contact = nav.querySelector('a[href="/contact"]');
+    if (contact) nav.insertBefore(link, contact);
+    else nav.appendChild(link);
+  }
+
+  function ensureTravelProtectionFooter() {
+    document.querySelectorAll(".footer-links").forEach(function (footer) {
+      if (footer.querySelector('a[href="/travel-insurance"]')) return;
+      var link = document.createElement("a");
+      link.href = "/travel-insurance";
+      link.setAttribute("data-i18n", "nav_travel_protection");
+      link.textContent = global.BM_I18N && global.BM_I18N.t
+        ? global.BM_I18N.t("nav_travel_protection", "Travel Protection")
+        : "Travel Protection";
+      footer.appendChild(link);
+    });
+  }
+
   function init() {
     ensureBrandStoreLink();
     ensureWinterToursLink();
+    ensureTravelProtectionLink();
+    ensureTravelProtectionFooter();
     markCurrentPage();
     var nav = document.getElementById("siteNav");
     var btn = document.querySelector(".menu-toggle");

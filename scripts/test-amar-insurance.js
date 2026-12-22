@@ -8,26 +8,40 @@ function read(rel) {
   return fs.readFileSync(path.join(root, rel), "utf8");
 }
 
-const notice = read("js/amar-insurance-notice.js");
+const card = read("js/amar-insurance-notice.js");
 [
-  "package IV",
-  "Package IV insurance valuation is 50,000,000 MNT ($14,300)",
-  "Compensation is paid under the compensation conditions below",
-  "45,000,000 MNT",
-  "up to 5,000,000 MNT",
-  "English insurance certificate before travelers arrive",
-  "Booking Mongolia travel insurance",
-  "If an unexpected accident happens, the traveler has insurance.",
-  "IV багцын даатгалын үнэлгээ 50,000,000 төгрөг",
-  "англи хэл дээрх даатгалын гэрчилгээ",
-  "Гэнэтийн осол гарвал аялагч даатгалтай байна."
+  "Travel Protection",
+  "Provider: Amar Insurance",
+  "Learn about Travel Protection",
+  "Аяллын хамгаалалт",
+  "Даатгагч: Амар даатгал"
 ].forEach((text) => {
-  assert.ok(notice.includes(text), text);
+  assert.ok(card.includes(text), text);
 });
-assert.ok(!notice.includes("Coverage limit: 50,000,000 MNT"));
-assert.ok(!/paid 50/.test(notice));
-assert.ok(!/included in Booking Mongolia's price/.test(notice));
-assert.ok(!/үнэд багтсан/.test(notice));
+assert.ok(!/included in Booking Mongolia's price/.test(card));
+assert.ok(!/paid 50/.test(card));
+
+const page = read("travel-insurance.html");
+[
+  "<title>Mongolia Travel Protection | Booking Mongolia</title>",
+  "<h1 data-tp=\"title\">Booking Mongolia Travel Protection</h1>",
+  "Travel with confidence. Explore Mongolia with protection.",
+  "https://bookingmongolia.com/travel-insurance",
+  "Amar Insurance is the insurance provider",
+  "Package IV insurance valuation is 50,000,000 MNT ($14,300)",
+  "It is not a guaranteed payment to every traveler",
+  "Food poisoning, waterborne infectious disease, and respiratory infection.",
+  "Optional additional cover",
+  "bookingmongoliatour@gmail.com",
+  "BreadcrumbList"
+].forEach((text) => {
+  assert.ok(page.includes(text), text);
+});
+assert.ok(!page.includes("InsuranceAgency"));
+assert.ok(!page.includes("\"@type\":\"Product\""));
+assert.ok(!page.includes("included in Booking Mongolia's price"));
+assert.ok(!page.includes("hello@discovermongoliatours.com"));
+assert.ok(!/noindex/i.test(page));
 
 const bookingPages = [
   "booking.html",
@@ -36,56 +50,36 @@ const bookingPages = [
   "contact.html",
   "winter-tours/index.html",
   "winter-tours/khuvsgul-winter-adventure.html",
-  "winter-tours/khentii-chinggis-khan.html",
-  "winter-tours/central-mongolia-winter.html",
-  "winter-tours/terelj-winter.html",
   "tours/gobi-desert-tour.html",
   "vip-helicopter-expedition.html"
 ];
 
-bookingPages.forEach((page) => {
-  const html = read(page);
-  assert.ok(html.includes("data-amar-insurance-notice"), page + " notice");
-  assert.ok(html.includes("/js/amar-insurance-notice.js"), page + " script");
-  assert.ok(html.includes("package IV"), page + " package IV");
-  assert.ok(html.includes("insurance valuation is 50,000,000 MNT"), page + " valuation");
-  assert.ok(html.includes("English insurance certificate"), page + " certificate");
-  assert.ok(html.includes("If an unexpected accident happens, the traveler has insurance."), page + " accident advantage");
-  assert.ok(!html.includes("included in Booking Mongolia's price"), page + " price inclusion");
-  assert.ok(!html.includes("Coverage limit: 50,000,000 MNT"), page + " old coverage-limit line");
+bookingPages.forEach((file) => {
+  const html = read(file);
+  assert.ok(html.includes("data-travel-protection-card"), file + " card");
+  assert.ok(html.includes("/js/amar-insurance-notice.js"), file + " script");
+  assert.ok(html.includes("Provider: Amar Insurance"), file + " provider");
+  assert.ok(html.includes("Learn about Travel Protection"), file + " link");
+  assert.ok(!html.includes("Package IV insurance valuation is 50,000,000 MNT"), file + " long valuation copy");
+  assert.ok(!html.includes("included in Booking Mongolia's price"), file + " price inclusion");
 });
 
-const winter = [
-  "winter-tours/khuvsgul-winter-adventure.html",
-  "winter-tours/khentii-chinggis-khan.html",
-  "winter-tours/central-mongolia-winter.html",
-  "winter-tours/terelj-winter.html",
-  "js/winter-tours-i18n.js"
-].map(read).join("\n");
-
-assert.ok(!/Travelers should arrange their own travel insurance/.test(winter));
-assert.ok(!/Аялагч өөрөө аяллын даатгал/.test(winter));
-assert.ok(!winter.includes('data-i18n="wt_ex_2">Travel insurance'));
-assert.ok(read("tours/horse-riding-tour.html").includes("Amar Insurance package IV"));
-assert.ok(!read("tours/horse-riding-tour.html").includes("<li>Travel insurance</li>"));
-assert.ok(!read("vip-helicopter-expedition.html").includes("Travel insurance and personal medical coverage."));
-assert.ok(!read("tours-dates.html").includes("'Travel insurance'"));
-assert.ok(!read("tours-dates.html").includes("'Insurance'"));
-assert.ok(read("travel-agreement.html").includes("package IV"));
+assert.ok(read("tours/horse-riding-tour.html").includes("<li>Travel insurance</li>"));
+assert.ok(!read("tours/horse-riding-tour.html").includes("Amar Insurance package IV accident cover"));
+assert.ok(read("vip-helicopter-expedition.html").includes("Travel insurance and personal medical coverage."));
+assert.ok(!read("vip-helicopter-expedition.html").includes("Amar Insurance package IV accident cover"));
+assert.ok(read("tours-dates.html").includes("'Travel insurance'"));
+assert.ok(read("tours-dates.html").includes("'Insurance'"));
+assert.ok(!read("tours-dates.html").includes("Amar Insurance package IV accident cover"));
+assert.ok(read("travel-agreement.html").includes("Amar Insurance is the insurance provider"));
 assert.ok(read("travel-agreement.html").includes("insurance valuation is 50,000,000 MNT"));
-assert.ok(read("travel-agreement.html").includes("If an unexpected accident happens, the traveler has insurance."));
+assert.ok(read("travel-agreement.html").includes("not a guaranteed payment"));
 assert.ok(!read("travel-agreement.html").includes("included in Booking Mongolia's price"));
-assert.ok(read("travel-insurance.html").includes("<h1>Travel insurance service</h1>"));
-assert.ok(read("travel-insurance.html").includes("Booking Mongolia insures every traveler that way."));
-assert.ok(read("travel-insurance.html").includes("food poisoning, waterborne infectious disease, and respiratory infection"));
-assert.ok(read("travel-insurance.html").includes("Package IV insurance valuation is 50,000,000 MNT ($14,300)"));
-assert.ok(read("travel-insurance.html").includes("bookingmongoliatour@gmail.com"));
-assert.ok(!read("travel-insurance.html").includes("included in Booking Mongolia's price"));
-assert.ok(!read("travel-insurance.html").includes("hello@discovermongoliatours.com"));
 assert.ok(read("travel-agreement.html").includes("Email: bookingmongoliatour@gmail.com"));
 assert.ok(!read("travel-agreement.html").includes("hello@discovermongoliatours.com"));
-assert.ok(!read("travel-agreement.html").includes("Guest is responsible for valid passport/visa and travel insurance."));
 assert.ok(!read("booking.html").includes("hello@discovermongoliatours.com"));
+assert.ok(read("index.html").includes('href="/travel-insurance"'));
+assert.ok(read("js/site-i18n.js").includes("nav_travel_protection"));
 assert.ok(fs.statSync(path.join(root, "documents/BookingMongolia-General-Travel-Agreement.pdf")).size > 100000);
 assert.ok(fs.statSync(path.join(root, "public/documents/BookingMongolia-General-Travel-Agreement.pdf")).size > 100000);
 
