@@ -5,7 +5,7 @@
       title: "Travel Protection",
       provider: "Provider: Amar Insurance",
       benefit: "If an unexpected accident happens, the traveler has insurance arranged through Amar Insurance.",
-      packageLine: "Every traveler is arranged on the 50,000,000 MNT package. Package V is an extra payment.",
+      packageLine: "Every traveler is arranged on package IV. Package V is an extra payment.",
       link: "Learn about Travel Protection"
     },
     mn: {
@@ -13,7 +13,7 @@
       title: "Аяллын хамгаалалт",
       provider: "Даатгагч: Амар даатгал",
       benefit: "Гэнэтийн осол гарвал аялагч Амар даатгалаар дамжуулан даатгалтай байна.",
-      packageLine: "Аялагч бүрийг 50,000,000 төгрөгийн багцаар зохион байгуулна. V багц нэмэлт төлбөртэй.",
+      packageLine: "Аялагч бүрийг 4-р багцаар зохион байгуулна. V багц нэмэлт төлбөртэй.",
       link: "Аяллын хамгаалалтын тухай"
     },
     ja: {
@@ -21,7 +21,7 @@
       title: "Travel Protection",
       provider: "Provider: Amar Insurance",
       benefit: "If an unexpected accident happens, the traveler has insurance arranged through Amar Insurance.",
-      packageLine: "Every traveler is arranged on the 50,000,000 MNT package. Package V is an extra payment.",
+      packageLine: "Every traveler is arranged on package IV. Package V is an extra payment.",
       link: "Learn about Travel Protection"
     },
     ko: {
@@ -29,7 +29,7 @@
       title: "Travel Protection",
       provider: "Provider: Amar Insurance",
       benefit: "If an unexpected accident happens, the traveler has insurance arranged through Amar Insurance.",
-      packageLine: "Every traveler is arranged on the 50,000,000 MNT package. Package V is an extra payment.",
+      packageLine: "Every traveler is arranged on package IV. Package V is an extra payment.",
       link: "Learn about Travel Protection"
     }
   };
