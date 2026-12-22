@@ -22,7 +22,8 @@ assert.ok(read("winter-tours/khentii-chinggis-khan.html").includes("$570–$760"
 assert.ok(read("winter-tours/central-mongolia-winter.html").includes("$950–$1,140"), "central winter price");
 assert.ok(read("winter-tours/terelj-winter.html").includes("$190–$380"), "terelj winter price");
 assert.ok(!/\bUSD\s*\d/.test(blob), "usd price");
-assert.ok(!/insurance is included/i.test(blob), "insurance is included");
+assert.ok(/Amar Insurance package IV accident cover/.test(blob), "package IV insurance notice");
+assert.ok(!/Travelers should arrange their own travel insurance/.test(blob), "own travel insurance");
 assert.ok(!/\b\d{1,2}:\d{2}\b/.test(blob), "clock or flight time");
 assert.ok(!/\bflight\s+(at|departs|arrives)\b/i.test(blob), "flight time");
 
