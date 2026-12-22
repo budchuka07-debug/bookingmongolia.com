@@ -39,6 +39,7 @@
 /contact  /contact.html  200!
 /register-service  /register-service.html  200!
 /booking  /booking.html  200!
+/travel-insurance  /travel-insurance.html  200!
 /about  /about.html  200!
 # B2B partnership keeps the extensionless URL (canonical). 200 rewrite, not a redirect.
 /b2b-partnership  /b2b-partnership.html  200!
@@ -254,4 +255,5 @@
 /tours/dinosaur-paleontology-tour.html  /tours/dinosaur-paleontology-tour  301!
 /tours/english-immersion-tour.html  /tours/english-immersion-tour  301!
 /travel-agreement.html  /travel-agreement  301!
+/travel-insurance.html  /travel-insurance  301!
 /ulaanbaatar-modern-city-mn.html  /ulaanbaatar-modern-city-mn  301!

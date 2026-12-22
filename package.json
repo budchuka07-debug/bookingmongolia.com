@@ -3,7 +3,7 @@
   "private": true,
   "description": "Static Booking Mongolia site with Netlify Functions",
   "scripts": {
-    "test": "node scripts/test-js-syntax.js && node scripts/test-departures.js && node scripts/test-seo-static.js"
+    "test": "node scripts/test-js-syntax.js && node scripts/test-departures.js && node scripts/test-seo-static.js && node scripts/test-amar-insurance.js && node scripts/test-winter-tours.js"
   },
   "dependencies": {
     "googleapis": "^148.0.0"

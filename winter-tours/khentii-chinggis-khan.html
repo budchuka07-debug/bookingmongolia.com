@@ -211,7 +211,7 @@ window.addEventListener('load', function () {
     </section>
     <section class="wt-section">
       <h2 data-i18n="wt_h_safety">Winter safety</h2>
-      <p data-i18n="wt_safety_body">Winter temperatures can be about −20°C to −35°C depending on the place and the weather. Thermal layers, insulated trousers, winter boots, gloves, a hat, and face protection are essential. Heated accommodation is confirmed for each booking. Remote routes may change because of snow, ice, or the road. Frozen-lake activities take place only in designated areas under local instructions. Travelers should arrange their own travel insurance and emergency cover.</p>
+      <p data-i18n="wt_safety_body">Winter temperatures can be about −20°C to −35°C depending on the place and the weather. Thermal layers, insulated trousers, winter boots, gloves, a hat, and face protection are essential. Heated accommodation is confirmed for each booking. Remote routes may change because of snow, ice, or the road. Frozen-lake activities take place only in designated areas under local instructions.</p>
       <p data-i18n="wt_h_burkhan">Burkhan Khaldun and remote Khentii sites need special planning, access permission, and a winter road check. They are not guaranteed stops.</p>
     </section>
     <section class="wt-section">
@@ -235,7 +235,14 @@ window.addEventListener('load', function () {
         <li><a href="/winter-mongolia" data-i18n="wt_open_winter_mongolia">Winter Mongolia</a></li>
       </ul>
     </section>
-    <section class="wt-form-card">
+    <aside class="tp-card" data-travel-protection-card data-amar-insurance-notice>
+  <h2>Travel Protection</h2>
+  <p>Provider: Amar Insurance</p>
+  <p>If an unexpected accident happens, the traveler has insurance arranged through Amar Insurance.</p>
+  <p>Every traveler is arranged on package IV. Package V is an extra payment.</p>
+  <p><a href="/travel-insurance">Learn about Travel Protection</a></p>
+</aside>
+<section class="wt-form-card">
       <h2 data-i18n="wt_h_inquiry">Inquiry</h2>
       <p data-i18n="wt_form_intro">Tell us who is traveling and which route you prefer. We reply about availability. This is not a confirmed booking.</p>
       <p data-i18n="wt_required_note">Fields marked with * are required.</p>
@@ -325,5 +332,6 @@ window.addEventListener('load', function () {
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/winter-tours.js"></script>
+<script src="/js/amar-insurance-notice.js" defer></script>
 </body>
 </html>
